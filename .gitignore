@@ -8,18 +8,22 @@ node_modules/
 *.key
 *.pem
 
-# Runtime state and logs
+# Runtime state
 .omega/
-runs/
-*.log
+app/data/
+runs/**/*.tmp
+runs/crew.pid
+*.pid
+
+# Coverage / build output
+coverage/
+dist/
+build/
+.sonar/
+.scannerwork/
 
 # OS / editor
 .DS_Store
 Thumbs.db
 .idea/
 .vscode/
-
-# Coverage / build output
-coverage/
-dist/
-build/

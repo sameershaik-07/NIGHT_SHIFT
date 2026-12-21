@@ -1,0 +1,15 @@
+{
+  "name": "handover-service",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Shift handover board for facility maintenance tickets — the service maintained by the Night Shift crew.",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include='src/**' --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info test/"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
