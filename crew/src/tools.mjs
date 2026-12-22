@@ -58,6 +58,7 @@ export function selectIssue({ findings, github, memory } = {}) {
       if (!githubLabelList(issue).includes("night-shift")) continue;
       const key = `GH-${issue.number}`;
       if (completedKeys.has(key)) continue;
+      const body = typeof issue.body === "string" ? issue.body.trim() : "";
       candidates.push({
         key,
         rule: "github-issue",
@@ -65,7 +66,7 @@ export function selectIssue({ findings, github, memory } = {}) {
         severity: "MINOR",
         file: "",
         line: 0,
-        message: issue.title,
+        message: body ? `${issue.title}\n\n${body}` : issue.title,
         effort: "",
         url: issue.url ?? ""
       });

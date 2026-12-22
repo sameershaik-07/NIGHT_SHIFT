@@ -248,13 +248,14 @@ test("fetchGithubIssues filters pull requests and reports failures", async () =>
   const ok = await fetchGithubIssues(config, {
     fetchImpl: async () =>
       jsonResponse([
-        { number: 1, title: "issue", labels: [{ name: "night-shift" }], state: "open", html_url: "u", updated_at: "t" },
+        { number: 1, title: "issue", body: "details", labels: [{ name: "night-shift" }], state: "open", html_url: "u", updated_at: "t" },
         { number: 2, title: "pr", labels: [], state: "open", html_url: "u2", updated_at: "t2", pull_request: {} }
       ])
   });
   assert.equal(ok.ok, true);
   assert.equal(ok.total, 1);
   assert.deepEqual(ok.issues[0].labels, ["night-shift"]);
+  assert.equal(ok.issues[0].body, "details");
   const http = await fetchGithubIssues(config, { fetchImpl: async () => jsonResponse({}, 403) });
   assert.equal(http.ok, false);
   assert.match(http.error, /HTTP 403/);
