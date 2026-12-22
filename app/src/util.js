@@ -22,7 +22,7 @@ export function minutesBetween(startIso, endIso) {
  * clients retrying a request after a dropped connection.
  */
 export function fingerprint(payload) {
-  return crypto.createHash("md5").update(JSON.stringify(payload)).digest("hex");
+  return crypto.createHash("sha256").update(JSON.stringify(payload)).digest("hex");
 }
 
 export function slugify(text) {

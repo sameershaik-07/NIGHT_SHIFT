@@ -1,0 +1,30 @@
+{
+  "name": "night-shift",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Night Shift — an overnight Omega + Tirion + SonarQube Cloud tech-debt crew.",
+  "workspaces": [
+    "crew"
+  ],
+  "scripts": {
+    "start": "node crew/src/cli.mjs start",
+    "resume": "node crew/src/cli.mjs resume",
+    "overnight": "node crew/src/cli.mjs overnight",
+    "report": "node crew/src/cli.mjs report",
+    "status": "node crew/src/cli.mjs status",
+    "list": "node crew/src/cli.mjs list",
+    "test": "node --test app/test/*.test.mjs crew/test/*.test.mjs",
+    "test:coverage": "c8 --reports-dir=coverage --reporter=text --reporter=lcov --include=app/src/** --include=crew/src/** node --test app/test/*.test.mjs crew/test/*.test.mjs",
+    "sonar": "node scripts/sonar-scan.mjs",
+    "crash:demo": "node crew/scripts/crash-demo.mjs",
+    "verify": "npm test && npm run test:coverage"
+  },
+  "devDependencies": {
+    "c8": "10.1.3",
+    "sonarqube-scanner": "5.1.0"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}

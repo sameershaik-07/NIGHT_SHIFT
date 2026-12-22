@@ -29,7 +29,7 @@ test("fingerprint is stable for equal payloads and differs otherwise", () => {
   const c = fingerprint({ title: "Leaking sink", area: "west-wing" });
   assert.equal(a, b);
   assert.notEqual(a, c);
-  assert.match(a, /^[0-9a-f]{32}$/);
+  assert.match(a, /^[0-9a-f]{64}$/);
 });
 
 test("slugify produces lowercase dashed slugs", () => {

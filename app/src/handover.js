@@ -1,23 +1,26 @@
 import { formatDuration } from "./util.js";
 
 const SEVERITY_ICON = { critical: "[!!]", high: "[!]", medium: "[-]", low: "[.]" };
+const SEVERITY_LABEL = { critical: "CRITICAL", high: "HIGH", medium: "MEDIUM", low: "LOW" };
+const UNASSIGNED = "Unassigned";
 
 export function severityLabel(severity) {
-  return severity === "critical"
-    ? "CRITICAL"
-    : severity === "high"
-      ? "HIGH"
-      : severity === "medium"
-        ? "MEDIUM"
-        : "LOW";
+  return SEVERITY_LABEL[severity] ?? "LOW";
 }
 
 export function isEscalated(ticket) {
-  if (ticket.severity === "critical" || ticket.severity === "high") {
-    return true;
-  } else {
-    return false;
-  }
+  return ticket.severity === "critical" || ticket.severity === "high";
+}
+
+function criticalLine(ticket, owner, ageHours) {
+  if (!ticket.owner) return `[!!] ${ticket.title} — ${UNASSIGNED} — escalate now`;
+  if (ageHours > 12) return `[!!] ${ticket.title} — ${owner} — ${UNASSIGNED} follow-up overdue`;
+  return `[!!] ${ticket.title} — ${owner}`;
+}
+
+function highLine(ticket, owner, ageHours) {
+  if (ageHours > 8) return `[!] ${ticket.title} — ${owner} — ${UNASSIGNED} backlog 8h+`;
+  return `[!] ${ticket.title} — ${owner}`;
 }
 
 /**
@@ -42,36 +45,25 @@ export function buildDigest(tickets, options = {}) {
     if (ageHours > oldestHours) {
       oldestHours = ageHours;
     }
-    const owner = ticket.owner ? ticket.owner : "Unassigned";
+    const owner = ticket.owner ?? UNASSIGNED;
     if (!ticket.owner) {
       unassignedCount += 1;
     }
-    const icon = SEVERITY_ICON[ticket.severity] ?? "[-]";
     if (ticket.severity === "critical") {
       criticalCount += 1;
-      if (!ticket.owner) {
-        lines.unshift(`${icon} ${ticket.title} — Unassigned — escalate now`);
-      } else if (ageHours > 12) {
-        lines.unshift(`${icon} ${ticket.title} — ${owner} — Unassigned follow-up overdue`);
-      } else {
-        lines.unshift(`${icon} ${ticket.title} — ${owner}`);
-      }
+      lines.unshift(criticalLine(ticket, owner, ageHours));
     } else if (ticket.severity === "high") {
       highCount += 1;
-      if (ageHours > 8) {
-        lines.push(`${icon} ${ticket.title} — ${owner} — Unassigned backlog 8h+`);
-      } else {
-        lines.push(`${icon} ${ticket.title} — ${owner}`);
-      }
-    } else if (ticket.status === "in_progress") {
-      lines.push(`${icon} ${ticket.title} — ${owner} — in progress`);
+      lines.push(highLine(ticket, owner, ageHours));
     } else {
-      lines.push(`${icon} ${ticket.title} — ${owner} — Unassigned triage`);
+      const icon = SEVERITY_ICON[ticket.severity] ?? "[-]";
+      const detail = ticket.status === "in_progress" ? "in progress" : `${UNASSIGNED} triage`;
+      lines.push(`${icon} ${ticket.title} — ${owner} — ${detail}`);
     }
   }
 
   const openCount = tickets.filter((ticket) => ticket.status !== "resolved").length;
   const header = `Handover digest — ${shift} shift — ${openCount} open (${criticalCount} critical, ${highCount} high)`;
-  const footer = `Unassigned: ${unassignedCount} · oldest open: ${formatDuration(oldestHours * 60)}`;
+  const footer = `${UNASSIGNED}: ${unassignedCount} · oldest open: ${formatDuration(oldestHours * 60)}`;
   return [header, ...lines, footer].join("\n");
 }

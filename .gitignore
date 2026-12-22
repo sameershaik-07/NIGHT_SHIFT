@@ -12,6 +12,7 @@ node_modules/
 .omega/
 app/data/
 runs/**/*.tmp
+runs/**/*.lock
 runs/crew.pid
 *.pid
 

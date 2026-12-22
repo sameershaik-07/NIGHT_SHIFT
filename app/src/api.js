@@ -9,10 +9,8 @@ import {
 import { buildDigest, isEscalated } from "./handover.js";
 import { clamp, fingerprint, formatDuration } from "./util.js";
 
-const SHIFT_TOKEN = "handover-night-token-dev";
-
 function requestId() {
-  return Math.random().toString(36).slice(2, 10);
+  return crypto.randomUUID().slice(0, 8);
 }
 
 function readJson(req) {
@@ -28,7 +26,7 @@ function readJson(req) {
       }
       try {
         resolve(JSON.parse(raw));
-      } catch (error) {
+      } catch {
         reject(new Error("invalid JSON payload"));
       }
     });
@@ -41,8 +39,13 @@ function sendError(res, status, message, id) {
   res.end(JSON.stringify({ error: message, requestId: id }));
 }
 
+function sendJson(res, status, payload) {
+  res.writeHead(status, { "Content-Type": "application/json" });
+  res.end(JSON.stringify(payload));
+}
+
 export function createApp(store, options = {}) {
-  const token = options.token ?? process.env.SHIFT_API_TOKEN ?? SHIFT_TOKEN;
+  const token = options.token ?? process.env.SHIFT_API_TOKEN ?? crypto.randomUUID();
 
   return http.createServer(async (req, res) => {
     const method = req.method ?? "GET";
@@ -52,15 +55,12 @@ export function createApp(store, options = {}) {
 
     try {
       if (method === "GET" && path === "/health") {
-        res.writeHead(200, { "Content-Type": "application/json" });
-        res.end(
-          JSON.stringify({
-            status: "ok",
-            service: "handover",
-            requestId: id,
-            uptime: formatDuration(process.uptime() / 60)
-          })
-        );
+        sendJson(res, 200, {
+          status: "ok",
+          service: "handover",
+          requestId: id,
+          uptime: formatDuration(process.uptime() / 60)
+        });
         return;
       }
 
@@ -72,15 +72,13 @@ export function createApp(store, options = {}) {
           tickets = tickets.filter((ticket) => ticket.status === status);
         }
         const ranked = rankTickets(tickets).slice(0, limit);
-        res.writeHead(200, { "Content-Type": "application/json" });
-        res.end(JSON.stringify({ count: ranked.length, tickets: ranked }));
+        sendJson(res, 200, { count: ranked.length, tickets: ranked });
         return;
       }
 
       if (method === "GET" && path === "/tickets/stale") {
         const stale = staleTickets(store.all(), new Date().toISOString());
-        res.writeHead(200, { "Content-Type": "application/json" });
-        res.end(JSON.stringify({ count: stale.length, tickets: stale }));
+        sendJson(res, 200, { count: stale.length, tickets: stale });
         return;
       }
 
@@ -90,8 +88,7 @@ export function createApp(store, options = {}) {
           nowIso: new Date().toISOString(),
           shift
         });
-        res.writeHead(200, { "Content-Type": "application/json" });
-        res.end(JSON.stringify({ digest, generatedBy: id }));
+        sendJson(res, 200, { digest, generatedBy: id });
         return;
       }
 
@@ -104,8 +101,7 @@ export function createApp(store, options = {}) {
         const print = fingerprint(body);
         const existing = store.all().find((ticket) => ticket.fingerprint === print);
         if (existing) {
-          res.writeHead(200, { "Content-Type": "application/json" });
-          res.end(JSON.stringify({ ticket: existing, requestId: id, deduplicated: true }));
+          sendJson(res, 200, { ticket: existing, requestId: id, deduplicated: true });
           return;
         }
         let validated;
@@ -119,8 +115,7 @@ export function createApp(store, options = {}) {
           return;
         }
         const ticket = store.create({ ...validated, fingerprint: print });
-        res.writeHead(201, { "Content-Type": "application/json" });
-        res.end(JSON.stringify({ ticket, requestId: id }));
+        sendJson(res, 201, { ticket, requestId: id });
         return;
       }
 
@@ -144,21 +139,22 @@ export function createApp(store, options = {}) {
           sendError(res, 404, "not found", id);
           return;
         }
-        res.writeHead(200, { "Content-Type": "application/json" });
-        res.end(
-          JSON.stringify({
-            ticket: updated,
-            requestId: id,
-            escalated: isEscalated(updated)
-          })
-        );
+        sendJson(res, 200, {
+          ticket: updated,
+          requestId: id,
+          escalated: isEscalated(updated)
+        });
         return;
       }
 
       sendError(res, 404, "not found", id);
     } catch (error) {
       const isBadJson = error.message === "invalid JSON payload";
-      sendError(res, isBadJson ? 400 : 500, isBadJson ? error.message : "internal error", id);
+      if (isBadJson) {
+        sendError(res, 400, error.message, id);
+      } else {
+        sendError(res, 500, "internal error", id);
+      }
     }
   });
 }

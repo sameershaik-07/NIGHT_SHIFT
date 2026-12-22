@@ -1,0 +1,18 @@
+{
+  "name": "night-shift-crew",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Omega-powered overnight tech-debt crew: reads SonarQube Cloud, hands fixes to Tirion headless, verifies tests and the quality gate, reports in the morning.",
+  "main": "src/orchestrator.mjs",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "1.5.0",
+    "@future-agi/omega-memory": "1.5.0"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}
