@@ -35,11 +35,12 @@ test("selectIssue prefers Sonar, then labelled GitHub issues, and skips complete
 
   const freshGithub = selectIssue({
     findings: { ok: true, selected: null, total: 0 },
-    github: { ok: true, issues: [{ number: 7, title: "Fix docs", labels: ["night-shift"], url: "u" }] },
+    github: { ok: true, issues: [{ number: 7, title: "Fix docs", body: "Write RUNBOOK.md", labels: ["night-shift"], url: "u" }] },
     memory: { ok: true, runs: [] }
   });
   assert.equal(freshGithub.source, "github");
   assert.equal(freshGithub.issue.key, "GH-7");
+  assert.match(freshGithub.issue.message, /Write RUNBOOK\.md/);
 
   const warnings = selectIssue({
     findings: { ok: false, error: "sonar down" },

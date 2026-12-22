@@ -30,6 +30,7 @@ export async function fetchGithubIssues(config, options = {}) {
       .map((issue) => ({
         number: issue.number,
         title: issue.title,
+        body: String(issue.body ?? "").slice(0, 4000),
         labels: (issue.labels ?? []).map((label) => (typeof label === "string" ? label : label.name)),
         state: issue.state,
         url: issue.html_url,
