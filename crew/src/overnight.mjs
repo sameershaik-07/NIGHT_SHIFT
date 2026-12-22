@@ -1,8 +1,14 @@
-import { copyFileSync, existsSync } from "node:fs";
+import { copyFileSync, existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { SessionLogger } from "./logger.mjs";
-import { ensureDir, makeId, writeJsonAtomic } from "./fsutil.mjs";
-import { runCycle as defaultRunCycle } from "./orchestrator.mjs";
+import { ensureDir, makeId, readJsonSafe, writeJsonAtomic } from "./fsutil.mjs";
+import {
+  cycleDirFor,
+  readActivePointer,
+  readCheckpoint,
+  resumeCycle as defaultResumeCycle,
+  runCycle as defaultRunCycle
+} from "./orchestrator.mjs";
 
 const realSleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -39,27 +45,95 @@ function cycleDigest(summary, cycle) {
   };
 }
 
+function normalizeDigest(event) {
+  if (!event || typeof event !== "object") return null;
+  return {
+    cycle: event.cycle ?? null,
+    ok: event.ok === true,
+    status: event.status ?? "error",
+    issueKey: event.issueKey ?? null,
+    handoff: event.handoff ?? null,
+    checks: event.checks ?? null,
+    gateBefore: event.gateBefore ?? null,
+    gateAfter: event.gateAfter ?? null,
+    findingsAfter: event.findingsAfter ?? null,
+    reportPath: event.reportPath ?? null,
+    error: event.error ?? null
+  };
+}
+
+/** Rebuild prior cycle digests from the append-only events log after a restart. */
+function readCycleDigests(eventsPath) {
+  if (!existsSync(eventsPath)) return [];
+  try {
+    return readFileSync(eventsPath, "utf8")
+      .split(/\r?\n/)
+      .filter(Boolean)
+      .map((line) => {
+        try {
+          return JSON.parse(line);
+        } catch {
+          return null;
+        }
+      })
+      .filter((event) => event?.kind === "cycle.summary")
+      .map(normalizeDigest)
+      .filter(Boolean);
+  } catch {
+    return [];
+  }
+}
+
+function readExistingRun(config, runId) {
+  if (!runId) throw new Error("overnight --resume requires a run ID");
+  const runDir = join(config.runsDir, runId);
+  const existing = readJsonSafe(join(runDir, "status.json"), null);
+  if (!existing) throw new Error(`No overnight status found for run ${runId}`);
+  if (existing.status === "completed") {
+    const overview = readJsonSafe(join(runDir, "overview.json"), null);
+    if (overview) return { runId, runDir, existing, overview };
+    throw new Error(`Run ${runId} is completed but overview.json is missing`);
+  }
+  if (existing.status !== "running") {
+    throw new Error(`Cannot resume overnight run ${runId} with status ${existing.status}`);
+  }
+  return { runId, runDir, existing, overview: null };
+}
+
 /**
  * Run the Night Shift crew unattended for `durationSeconds` (default 8h),
  * starting one cycle every `cycleSeconds`, with a heartbeat and status file
  * updated while it waits. Survives individual cycle failures and keeps going.
+ *
+ * With `resume: true` and an existing `runId`, it restores the run state and
+ * resumes an interrupted cycle from its Omega checkpoint instead of starting
+ * the night over. The original start time and deadline are preserved.
  */
 export async function runOvernight(config, options = {}) {
-  const hours = options.hours ?? config.overnight?.hours ?? 8;
-  const durationSeconds = options.durationSeconds ?? hours * 3600;
-  const durationMs = durationSeconds * 1000;
-  const cycleSeconds = options.cycleSeconds ?? config.cycleSeconds ?? 900;
-  const heartbeatSeconds = options.heartbeatSeconds ?? config.heartbeatSeconds ?? 300;
-  const maxCycles = options.maxCycles ?? Number.POSITIVE_INFINITY;
   const now = options.now ?? Date.now;
   const sleep = options.sleep ?? realSleep;
   const runCycleImpl = options.runCycleImpl ?? defaultRunCycle;
+  const resumeCycleImpl = options.resumeCycleImpl ?? defaultResumeCycle;
+  const resumed = options.resume === true;
+  const resumeState = resumed ? readExistingRun(config, options.runId) : null;
+  if (resumeState?.overview) return resumeState.overview;
+  const existing = resumeState?.existing ?? null;
   const runId = options.runId ?? makeId("night");
-  const runDir = join(config.runsDir, runId);
+  const runDir = resumeState?.runDir ?? join(config.runsDir, runId);
   ensureDir(runDir);
   const logger = options.logger ?? new SessionLogger(runDir, runId, { stdout: options.stdout ?? true, now: () => new Date(now()) });
-  const startMs = now();
-  const deadlineMs = startMs + durationMs;
+
+  const hours = existing ? (existing.plannedDurationSeconds ?? 0) / 3600 : options.hours ?? config.overnight?.hours ?? 8;
+  const durationSeconds = existing ? existing.plannedDurationSeconds : options.durationSeconds ?? hours * 3600;
+  const durationMs = durationSeconds * 1000;
+  const cycleSeconds = options.cycleSeconds ?? existing?.cycleSeconds ?? config.cycleSeconds ?? 900;
+  const heartbeatSeconds = options.heartbeatSeconds ?? existing?.heartbeatSeconds ?? config.heartbeatSeconds ?? 300;
+  const maxCycles = options.maxCycles ?? Number.POSITIVE_INFINITY;
+  const startMs = existing ? Date.parse(existing.startedAt) : now();
+  const deadlineMs = existing ? Date.parse(existing.deadlineAt) : startMs + durationMs;
+  if (!Number.isFinite(startMs) || !Number.isFinite(deadlineMs)) {
+    throw new Error(`Overnight run ${runId} has invalid start/deadline timestamps`);
+  }
   const cycleMs = Math.max(0, cycleSeconds * 1000);
   const heartbeatMs = Math.max(1, heartbeatSeconds * 1000);
   const manageSignals = options.manageSignals === true;
@@ -83,14 +157,14 @@ export async function runOvernight(config, options = {}) {
     installSignal("SIGTERM");
   }
 
-  const status = {
+  const initialStatus = {
     runId,
     pid: process.pid,
     status: "running",
     startedAt: iso(startMs),
     deadlineAt: iso(deadlineMs),
     plannedDurationSeconds: durationSeconds,
-    updatedAt: iso(startMs),
+    updatedAt: iso(now()),
     model: config.model.mode,
     offline: config.offline === true,
     branch: config.sonar.branch,
@@ -108,39 +182,81 @@ export async function runOvernight(config, options = {}) {
     logPath: logger.logPath,
     eventsPath: logger.eventsPath
   };
+  const status = existing
+    ? {
+        ...initialStatus,
+        ...existing,
+        pid: process.pid,
+        status: "running",
+        model: config.model.mode,
+        offline: config.offline === true,
+        branch: config.sonar.branch,
+        cycleSeconds,
+        heartbeatSeconds,
+        runDir,
+        logPath: logger.logPath,
+        eventsPath: logger.eventsPath,
+        updatedAt: iso(now())
+      }
+    : initialStatus;
   const statusPath = join(runDir, "status.json");
   const updateStatus = (patch) => {
     Object.assign(status, patch, { updatedAt: iso(now()) });
     writeJsonAtomic(statusPath, status);
     return status;
   };
-  updateStatus({});
-  logger.record("overnight.started", {
-    runId,
-    startedAt: status.startedAt,
-    deadlineAt: status.deadlineAt,
-    durationSeconds,
-    cycleSeconds,
-    heartbeatSeconds,
-    model: config.model.mode,
-    offline: config.offline === true,
-    branch: config.sonar.branch
-  });
-  logger.log("overnight", "starting", {
-    runId,
-    hours,
-    durationSeconds,
-    cycleSeconds,
-    heartbeatSeconds,
-    model: config.model.mode,
-    offline: config.offline === true,
-    branch: config.sonar.branch
-  });
+  updateStatus(existing ? { resumedAt: iso(now()) } : {});
+  if (existing) {
+    logger.record("overnight.resumed", {
+      runId,
+      resumedAt: iso(now()),
+      elapsedSeconds: secondsBetween(startMs, now()),
+      startedAt: status.startedAt,
+      deadlineAt: status.deadlineAt,
+      plannedDurationSeconds: durationSeconds,
+      cyclesStarted: status.cyclesStarted,
+      cyclesCompleted: status.cyclesCompleted,
+      cyclesFailed: status.cyclesFailed,
+      beats: status.beats ?? 0,
+      pid: process.pid
+    });
+    logger.log("overnight", "resumed", {
+      runId,
+      elapsedSeconds: secondsBetween(startMs, now()),
+      deadlineAt: status.deadlineAt,
+      cyclesStarted: status.cyclesStarted,
+      cyclesCompleted: status.cyclesCompleted,
+      beats: status.beats ?? 0,
+      pid: process.pid
+    });
+  } else {
+    logger.record("overnight.started", {
+      runId,
+      startedAt: status.startedAt,
+      deadlineAt: status.deadlineAt,
+      durationSeconds,
+      cycleSeconds,
+      heartbeatSeconds,
+      model: config.model.mode,
+      offline: config.offline === true,
+      branch: config.sonar.branch
+    });
+    logger.log("overnight", "starting", {
+      runId,
+      hours,
+      durationSeconds,
+      cycleSeconds,
+      heartbeatSeconds,
+      model: config.model.mode,
+      offline: config.offline === true,
+      branch: config.sonar.branch
+    });
+  }
 
-  let beats = 0;
-  let lastBeatMs = startMs;
-  const digestList = [];
-  let reportPath = null;
+  let beats = status.beats ?? 0;
+  let lastBeatMs = now();
+  const digestList = existing ? readCycleDigests(logger.eventsPath) : [];
+  let reportPath = existing?.reportPath ?? (existsSync(join(runDir, "report.md")) ? join(runDir, "report.md") : null);
 
   const emitHeartbeat = (atMs) => {
     beats += 1;
@@ -181,65 +297,140 @@ export async function runOvernight(config, options = {}) {
     return sleptOnce;
   };
 
+  const applyCycleSummary = (summary, cycle) => {
+    if (summary?.ok) status.cyclesCompleted += 1;
+    else status.cyclesFailed += 1;
+    const digest = cycleDigest(summary, cycle);
+    digestList.push(digest);
+    if (summary?.reportPath && existsSync(summary.reportPath)) {
+      try {
+        const reportsDir = ensureDir(join(runDir, "reports"));
+        const padded = String(cycle).padStart(3, "0");
+        copyFileSync(summary.reportPath, join(reportsDir, `cycle-${padded}.md`));
+        copyFileSync(summary.reportPath, join(runDir, "report.md"));
+        reportPath = join(runDir, "report.md");
+      } catch (error) {
+        logger.log("overnight", "report.copy.failed", { cycle, error: error.message });
+      }
+    }
+    logger.record("cycle.summary", digest);
+    logger.log("overnight", "cycle.end", {
+      runId,
+      cycle,
+      ok: digest.ok,
+      status: digest.status,
+      issue: digest.issueKey ?? "none",
+      gateBefore: digest.gateBefore ?? "n/a",
+      gateAfter: digest.gateAfter ?? "n/a",
+      cyclesCompleted: status.cyclesCompleted,
+      cyclesFailed: status.cyclesFailed
+    });
+    updateStatus({
+      currentCycle: null,
+      lastCycleAt: iso(now()),
+      lastCycle: digest,
+      reportPath
+    });
+    return digest;
+  };
+
+  const waitForNextCycle = async () => {
+    if (stopRequested || status.cyclesStarted >= maxCycles) return;
+    const nextAt = Math.min(now() + cycleMs, deadlineMs);
+    if (nextAt > now()) {
+      updateStatus({ nextCycleAt: iso(nextAt) });
+      await waitUntil(nextAt);
+    }
+  };
+
+  const runFreshCycle = async (cycle) => {
+    let summary;
+    try {
+      summary = await runCycleImpl(config, {
+        runId,
+        cycle,
+        request: config.request,
+        logger,
+        deps: options.deps
+      });
+    } catch (error) {
+      summary = { ok: false, runId, cycle, status: "error", error: error.message };
+      logger.log("overnight", "cycle.error", { cycle, error: error.message });
+    }
+    return applyCycleSummary(summary, cycle);
+  };
+
   try {
+    if (existing) {
+      const active = readActivePointer(config);
+      const activeCycle = active?.runId === runId && active?.status === "running" && Number(active.cycle) > 0 ? Number(active.cycle) : null;
+      const candidateCycle = activeCycle ?? (Number(status.currentCycle) > 0 ? Number(status.currentCycle) : null);
+      if (candidateCycle) {
+        const cycleDir = active?.runId === runId && active?.cycleDir && Number(active.cycle) === candidateCycle
+          ? active.cycleDir
+          : cycleDirFor(config, runId, candidateCycle);
+        const payload = readCheckpoint(cycleDir);
+        const checkpoint = payload?.checkpoint ?? null;
+        if (checkpoint && checkpoint.phase !== "finished") {
+          const target = { cycleDir, runId, cycle: candidateCycle, payload };
+          logger.record("cycle.resumed", {
+            cycle: candidateCycle,
+            cycleDir,
+            phase: checkpoint.phase ?? null,
+            superstep: checkpoint.superstep ?? null,
+            completed: checkpoint.completedNodeIds ?? [],
+            next: checkpoint.nextNodeIds ?? []
+          });
+          logger.log("overnight", "cycle.resume", {
+            runId,
+            cycle: candidateCycle,
+            phase: checkpoint.phase ?? "",
+            superstep: checkpoint.superstep ?? "",
+            completed: checkpoint.completedNodeIds?.length ?? 0,
+            next: (checkpoint.nextNodeIds ?? []).join(",")
+          });
+          let summary;
+          try {
+            summary = await resumeCycleImpl(config, { target, logger });
+          } catch (error) {
+            summary = { ok: false, runId, cycle: candidateCycle, status: "error", error: error.message, resumed: true };
+            logger.log("overnight", "cycle.resume.error", { cycle: candidateCycle, error: error.message });
+          }
+          applyCycleSummary(summary, candidateCycle);
+          logger.log("overnight", "cycle.resumed.end", {
+            runId,
+            cycle: candidateCycle,
+            ok: summary?.ok === true,
+            status: summary?.status ?? "error",
+            gateAfter: summary?.gateAfter?.status ?? "n/a",
+            issue: summary?.selection?.issue?.key ?? "none"
+          });
+          await waitForNextCycle();
+        } else if (!checkpoint && active?.status === "running" && Number(active.cycle) === candidateCycle) {
+          logger.log("overnight", "cycle.restart", { runId, cycle: candidateCycle, reason: "no checkpoint yet" });
+          updateStatus({ currentCycle: candidateCycle, nextCycleAt: null });
+          await runFreshCycle(candidateCycle);
+          await waitForNextCycle();
+        } else {
+          logger.log("overnight", "resume.skip_cycle", {
+            runId,
+            cycle: candidateCycle,
+            reason: checkpoint ? "checkpoint_finished" : "no_pending_work"
+          });
+          updateStatus({ currentCycle: null });
+        }
+      }
+    }
+
     while (!stopRequested && status.cyclesStarted < maxCycles) {
       if (status.cyclesStarted > 0 && now() - startMs >= durationMs) break;
       const cycle = status.cyclesStarted + 1;
       status.cyclesStarted = cycle;
       updateStatus({ currentCycle: cycle, nextCycleAt: null });
       logger.log("overnight", "cycle.start", { runId, cycle });
-      let summary;
-      try {
-        summary = await runCycleImpl(config, {
-          runId,
-          cycle,
-          request: config.request,
-          logger,
-          deps: options.deps
-        });
-      } catch (error) {
-        summary = { ok: false, runId, cycle, status: "error", error: error.message };
-        logger.log("overnight", "cycle.error", { cycle, error: error.message });
-      }
-      if (summary?.ok) status.cyclesCompleted += 1;
-      else status.cyclesFailed += 1;
-      const digest = cycleDigest(summary, cycle);
-      digestList.push(digest);
-      if (summary?.reportPath && existsSync(summary.reportPath)) {
-        try {
-          const reportsDir = ensureDir(join(runDir, "reports"));
-          const padded = String(cycle).padStart(3, "0");
-          copyFileSync(summary.reportPath, join(reportsDir, `cycle-${padded}.md`));
-          copyFileSync(summary.reportPath, join(runDir, "report.md"));
-          reportPath = join(runDir, "report.md");
-        } catch (error) {
-          logger.log("overnight", "report.copy.failed", { cycle, error: error.message });
-        }
-      }
-      logger.record("cycle.summary", digest);
-      logger.log("overnight", "cycle.end", {
-        runId,
-        cycle,
-        ok: digest.ok,
-        status: digest.status,
-        issue: digest.issueKey ?? "none",
-        gateBefore: digest.gateBefore ?? "n/a",
-        gateAfter: digest.gateAfter ?? "n/a",
-        cyclesCompleted: status.cyclesCompleted,
-        cyclesFailed: status.cyclesFailed
-      });
-      updateStatus({
-        currentCycle: null,
-        lastCycleAt: iso(now()),
-        lastCycle: digest,
-        reportPath
-      });
+      await runFreshCycle(cycle);
       if (status.cyclesStarted >= maxCycles) break;
-      const nextAt = Math.min(now() + cycleMs, deadlineMs);
-      if (nextAt > now()) {
-        updateStatus({ nextCycleAt: iso(nextAt) });
-        await waitUntil(nextAt);
-      }
+      await waitForNextCycle();
     }
   } finally {
     if (manageSignals) {
@@ -254,6 +445,7 @@ export async function runOvernight(config, options = {}) {
     ok: finalStatus === "completed" && status.cyclesCompleted > 0,
     runId,
     status: finalStatus,
+    resumed: resumed || Boolean(status.resumedAt),
     stopSignal,
     startedAt: iso(startMs),
     endedAt: iso(endedMs),
