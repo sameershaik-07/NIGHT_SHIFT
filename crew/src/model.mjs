@@ -1,16 +1,11 @@
 import { ChatCompletionsCompatibleProvider } from "@future-agi/omega-core";
 import { truncate } from "./fsutil.mjs";
 
-function partText(part) {
-  if (typeof part === "string") return part;
-  return typeof part?.text === "string" ? part.text : "";
-}
-
 function messageText(content) {
   if (typeof content === "string") return content;
   if (Array.isArray(content)) {
     return content
-      .map(partText)
+      .map((part) => (typeof part === "string" ? part : typeof part?.text === "string" ? part.text : ""))
       .filter(Boolean)
       .join("\n");
   }

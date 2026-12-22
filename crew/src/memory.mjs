@@ -42,26 +42,16 @@ export async function recallMemory(config, { query = "night shift gate issue han
   }
 }
 
-function checksWord(checks) {
-  if (checks?.ok === true) return "passed";
-  if (checks?.ok === false) return "failed";
-  return "skipped";
-}
-
-function handoffWord(handoff) {
-  if (handoff?.ok === true) return "ok";
-  if (handoff?.skipped === true) return "skipped";
-  return "failed";
-}
-
 /** Persist a concise episode for the next overnight cycle. */
 export async function rememberRun(config, entry, { store } = {}) {
   const memory = store ?? openMemoryStore(config);
   const issueKey = entry?.issueKey ?? "none";
   const gateBefore = entry?.gateBefore?.status ?? "unknown";
   const gateAfter = entry?.gateAfter?.status ?? "unknown";
-  const checks = checksWord(entry?.checks);
-  const handoff = handoffWord(entry?.handoff);
+  const checks =
+    entry?.checks?.ok === true ? "passed" : entry?.checks?.ok === false ? "failed" : "skipped";
+  const handoff =
+    entry?.handoff?.ok === true ? "ok" : entry?.handoff?.skipped === true ? "skipped" : "failed";
   const content = [
     `Night Shift cycle ${entry?.cycle ?? "?"} (${entry?.at ?? new Date().toISOString()}).`,
     `Issue ${issueKey}; handoff ${handoff}; checks ${checks}; gate ${gateBefore} -> ${gateAfter}.`,

@@ -22,7 +22,6 @@ export function createStore(filePath) {
         nextId = Math.max(nextId, ticket.id + 1);
       }
     } catch (error) {
-      console.warn(`handover store: ignoring unreadable data at ${filePath}: ${error.message}`);
     }
   }
 

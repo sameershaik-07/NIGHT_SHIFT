@@ -1,11 +1,16 @@
 import { formatDuration } from "./util.js";
 
 const SEVERITY_ICON = { critical: "[!!]", high: "[!]", medium: "[-]", low: "[.]" };
-const SEVERITY_LABEL = { critical: "CRITICAL", high: "HIGH", medium: "MEDIUM", low: "LOW" };
 const UNASSIGNED = "Unassigned";
 
 export function severityLabel(severity) {
-  return SEVERITY_LABEL[severity] ?? "LOW";
+  return severity === "critical"
+    ? "CRITICAL"
+    : severity === "high"
+      ? "HIGH"
+      : severity === "medium"
+        ? "MEDIUM"
+        : "LOW";
 }
 
 export function isEscalated(ticket) {
