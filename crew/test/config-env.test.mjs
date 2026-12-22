@@ -56,6 +56,7 @@ test("loadConfig defaults to scripted offline mode without a key", () => {
   assert.equal(config.heartbeatSeconds, 300);
   assert.equal(config.overnight.hours, 8);
   assert.equal(config.sonar.branch, "main");
+  assert.equal(config.sonar.hostUrl, "https://sonarcloud.io");
   assert.equal(config.github.repository, "sameershaik-07/NIGHT_SHIFT");
 });
 
@@ -73,6 +74,7 @@ test("loadConfig uses live settings when a key is present and honors overrides",
     NIGHT_SHIFT_TIRION_TIMEOUT_SECONDS: "120",
     NIGHT_SHIFT_TIRION_MAX_REQUESTS: "7",
     SONAR_TOKEN: "sonar-token",
+    SONAR_HOST_URL: "https://sonarcloud.example///",
     SONAR_BRANCH: "feature",
     SONAR_WAIT_SECONDS: "10",
     SONAR_POLL_SECONDS: "1",
@@ -89,6 +91,7 @@ test("loadConfig uses live settings when a key is present and honors overrides",
   assert.equal(config.tirion.timeoutSeconds, 120);
   assert.equal(config.tirion.maxRequests, 7);
   assert.equal(config.sonar.branch, "feature");
+  assert.equal(config.sonar.hostUrl, "https://sonarcloud.example");
   assert.equal(config.sonar.waitSeconds, 10);
   assert.equal(config.github.repository, "owner/repo");
   assert.equal(config.checks.npmBin, "node");

@@ -81,7 +81,7 @@ function latestReportPath(config) {
   if (!existsSync(config.reportsDir)) return null;
   const files = readdirSync(config.reportsDir)
     .filter((name) => /^morning-.*\.md$/.test(name))
-    .sort();
+    .sort((left, right) => left.localeCompare(right));
   const latest = files.at(-1);
   return latest ? join(config.reportsDir, latest) : null;
 }

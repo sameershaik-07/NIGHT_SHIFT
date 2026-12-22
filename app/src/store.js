@@ -21,7 +21,8 @@ export function createStore(filePath) {
         tickets.set(ticket.id, ticket);
         nextId = Math.max(nextId, ticket.id + 1);
       }
-    } catch (error) {
+    } catch {
+      return;
     }
   }
 

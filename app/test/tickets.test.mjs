@@ -99,4 +99,5 @@ test("nextTicketNumber starts at one and increments the highest number", () => {
   assert.equal(nextTicketNumber([]), 1);
   assert.equal(nextTicketNumber([{ number: 1 }, { number: 2 }]), 3);
   assert.equal(nextTicketNumber([{ number: 7 }]), 8);
+  assert.equal(nextTicketNumber([{ number: 9 }, { number: 10 }]), 11);
 });

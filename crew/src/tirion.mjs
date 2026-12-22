@@ -64,12 +64,13 @@ export async function workspaceSnapshot(runProcess, cwd) {
     const trimmed = line.trim();
     if (trimmed) files.add(trimmed);
   }
+  const sortedFiles = [...files].sort((left, right) => left.localeCompare(right));
   const hash = createHash("sha256")
     .update(diff.stdout ?? "")
     .update("\n--untracked--\n")
-    .update([...files].sort().join("\n"))
+    .update(sortedFiles.join("\n"))
     .digest("hex");
-  return { available: true, hash, files: [...files].sort() };
+  return { available: true, hash, files: sortedFiles };
 }
 
 function parseResult(stdout) {

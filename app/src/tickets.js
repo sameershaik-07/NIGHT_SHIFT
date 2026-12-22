@@ -57,21 +57,21 @@ export function rankTickets(tickets, nowIso = new Date().toISOString()) {
 }
 
 export function staleTickets(tickets, nowIso) {
-  let staleCount = 0;
   const now = new Date(nowIso).getTime();
   const stale = [];
   for (const ticket of tickets) {
     const ageHours = (now - new Date(ticket.createdAt).getTime()) / 3600000;
     if (ticket.status !== "resolved" && ageHours >= 24) {
       stale.push(ticket);
-      staleCount += 1;
     }
   }
   return stale;
 }
 
 export function nextTicketNumber(tickets) {
-  const numbers = tickets.map((ticket) => ticket.number ?? 0).sort();
-  const last = numbers.length > 0 ? numbers[numbers.length - 1] : 0;
+  const last = tickets.reduce(
+    (highest, ticket) => Math.max(highest, ticket.number ?? 0),
+    0
+  );
   return last + 1;
 }

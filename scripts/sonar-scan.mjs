@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 /**
  * Run tests with coverage, upload the SonarQube Cloud analysis for
- * SONAR_BRANCH, wait for the Compute Engine to process it, print the quality
+ * SONAR_BRANCH, wait for the Compute Engine task to finish, print the quality
  * gate, and exit non-zero unless the gate passed.
  */
+import { readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { scan } from "sonarqube-scanner";
@@ -16,14 +17,21 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 loadDotEnv(join(root, ".env"));
 
 const sleep = (ms) => new Promise((resolveSleep) => setTimeout(resolveSleep, ms));
+
 const numberOr = (value, fallback) => {
   const parsed = Number(value);
   return value !== undefined && value !== "" && Number.isFinite(parsed) ? parsed : fallback;
 };
 
+function withoutTrailingSlashes(url) {
+  let end = url.length;
+  while (end > 0 && url.charCodeAt(end - 1) === 47) end -= 1;
+  return url.slice(0, end);
+}
+
 const settings = {
   token: process.env.SONAR_TOKEN ?? "",
-  hostUrl: (process.env.SONAR_HOST_URL ?? "https://sonarcloud.io").replace(/\/+$/, ""),
+  hostUrl: withoutTrailingSlashes(process.env.SONAR_HOST_URL ?? "https://sonarcloud.io"),
   organization: process.env.SONAR_ORGANIZATION ?? "sameershaik-07",
   projectKey: process.env.SONAR_PROJECT_KEY ?? "sameershaik-07_NIGHT_SHIFT",
   branch: process.env.SONAR_BRANCH || "main",
@@ -55,20 +63,49 @@ async function sonarGet(pathname, params) {
   return response.json();
 }
 
-async function latestAnalysis(branch) {
-  let payload;
+function readReportTask() {
   try {
-    payload = await sonarGet("/api/project_analyses/search", {
-      project: settings.projectKey,
-      branch,
-      ps: 1
-    });
-  } catch (error) {
-    // A branch that has never been analyzed returns 404; there is no previous analysis.
-    if (error.status === 404) return null;
-    throw error;
+    const text = readFileSync(join(root, ".scannerwork", "report-task.txt"), "utf8");
+    const fields = {};
+    for (const line of text.split(/\r?\n/)) {
+      const index = line.indexOf("=");
+      if (index > 0) fields[line.slice(0, index)] = line.slice(index + 1).trim();
+    }
+    return fields;
+  } catch {
+    return {};
   }
+}
+
+async function latestAnalysis(branch) {
+  const payload = await sonarGet("/api/project_analyses/search", {
+    project: settings.projectKey,
+    branch,
+    ps: 1
+  });
   return payload.analyses?.[0]?.key ?? null;
+}
+
+async function waitForTask(taskId) {
+  const deadline = Date.now() + settings.waitSeconds * 1000;
+  let lastStatus = "PENDING";
+  while (Date.now() <= deadline) {
+    try {
+      const payload = await sonarGet("/api/ce/task", { id: taskId });
+      const task = payload.task ?? {};
+      lastStatus = task.status ?? lastStatus;
+      if (lastStatus === "SUCCESS") return task;
+      if (lastStatus === "FAILED" || lastStatus === "CANCELED") {
+        const detail = task.errorMessage ? `: ${safe(task.errorMessage)}` : "";
+        throw new Error(`SonarQube task ${safe(taskId)} finished with ${lastStatus}${detail}`);
+      }
+    } catch (error) {
+      if (/finished with (FAILED|CANCELED)/.test(error.message)) throw error;
+      process.stderr.write(`waiting for SonarQube task: ${safe(error.message)}\n`);
+    }
+    await sleep(settings.pollSeconds * 1000);
+  }
+  throw new Error(`timed out after ${settings.waitSeconds}s waiting for SonarQube task ${safe(taskId)} (last ${safe(lastStatus)})`);
 }
 
 async function waitForNewAnalysis(previousKey) {
@@ -101,10 +138,26 @@ async function runCoverage() {
 }
 
 async function printGate() {
-  const payload = await sonarGet("/api/qualitygates/project_status", {
-    projectKey: settings.projectKey,
-    branch: settings.branch
-  });
+  let payload;
+  try {
+    payload = await sonarGet("/api/qualitygates/project_status", {
+      projectKey: settings.projectKey,
+      branch: settings.branch
+    });
+  } catch (error) {
+    if (error.status === 403 && settings.branch !== "main") {
+      process.stdout.write(
+        `${JSON.stringify({
+          projectKey: settings.projectKey,
+          branch: settings.branch,
+          status: "UNAVAILABLE",
+          error: "SonarQube Cloud free organizations only expose gate data for the main branch"
+        })}\n`
+      );
+      return "UNAVAILABLE";
+    }
+    throw error;
+  }
   const status = payload.projectStatus?.status ?? "NONE";
   const conditions = payload.projectStatus?.conditions ?? [];
   const failing = conditions.filter((condition) => condition.status !== "OK");
@@ -138,10 +191,12 @@ async function main() {
   }
   await runCoverage();
   let previousKey = null;
-  try {
-    previousKey = await latestAnalysis(settings.branch);
-  } catch (error) {
-    process.stderr.write(`could not read previous analysis: ${safe(error.message)}\n`);
+  if (settings.branch === "main") {
+    try {
+      previousKey = await latestAnalysis(settings.branch);
+    } catch (error) {
+      process.stderr.write(`could not read previous analysis: ${safe(error.message)}\n`);
+    }
   }
   process.stdout.write(`Uploading analysis for ${safe(settings.projectKey)} on branch ${safe(settings.branch)}...\n`);
   const scanOptions = {
@@ -168,9 +223,22 @@ async function main() {
     }
   }
   if (lastScanError) throw lastScanError;
-  const analysisKey = await waitForNewAnalysis(previousKey);
-  process.stdout.write(`Analysis processed: ${safe(analysisKey)}\n`);
+
+  const reportTask = readReportTask();
+  const taskId = reportTask.ceTaskId ?? reportTask.ceTaskURL?.split("id=").at(-1) ?? null;
+  let analysisKey;
+  if (taskId) {
+    const task = await waitForTask(taskId);
+    analysisKey = task.analysisId ?? null;
+  } else {
+    analysisKey = await waitForNewAnalysis(previousKey);
+  }
+  process.stdout.write(`Analysis processed: ${safe(analysisKey ?? taskId ?? "unknown")}\n`);
   const status = await printGate();
+  if (status === "UNAVAILABLE") {
+    process.stderr.write("Quality gate data is only available for the main branch on this SonarQube Cloud plan.\n");
+    return 1;
+  }
   return status === "OK" ? 0 : 1;
 }
 

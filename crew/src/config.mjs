@@ -17,6 +17,12 @@ function boolOr(value, fallback) {
   return String(value).toLowerCase() === "true";
 }
 
+function withoutTrailingSlashes(url) {
+  let end = url.length;
+  while (end > 0 && url.charCodeAt(end - 1) === 47) end -= 1;
+  return url.slice(0, end);
+}
+
 /** Build the crew configuration from environment variables. */
 export function loadConfig(env = process.env, overrides = {}) {
   const rootDir = resolve(overrides.rootDir ?? env.NIGHT_SHIFT_ROOT_DIR ?? REPO_ROOT);
@@ -54,7 +60,7 @@ export function loadConfig(env = process.env, overrides = {}) {
       token: env.SONAR_TOKEN ?? "",
       organization: env.SONAR_ORGANIZATION ?? "sameershaik-07",
       projectKey: env.SONAR_PROJECT_KEY ?? "sameershaik-07_NIGHT_SHIFT",
-      hostUrl: (env.SONAR_HOST_URL ?? "https://sonarcloud.io").replace(/\/+$/, ""),
+      hostUrl: withoutTrailingSlashes(env.SONAR_HOST_URL ?? "https://sonarcloud.io"),
       branch: overrides.branch ?? env.SONAR_BRANCH ?? "main",
       waitSeconds: numberOr(env.SONAR_WAIT_SECONDS, 240),
       pollSeconds: numberOr(env.SONAR_POLL_SECONDS, 5),
