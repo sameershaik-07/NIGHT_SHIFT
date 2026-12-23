@@ -1,0 +1,212 @@
+2026-12-22T07:12:23.709Z [overnight] starting runId="overnight-2026-12-22" hours=8 durationSeconds=28800 cycleSeconds=900 heartbeatSeconds=300 model="opencode-go" offline=false branch="main"
+2026-12-22T07:12:23.711Z [overnight] cycle.start runId="overnight-2026-12-22" cycle=1
+2026-12-22T07:12:23.713Z [cycle] starting runId="overnight-2026-12-22" cycle=1 model="opencode-go" offline=false tirion=true branch="main"
+2026-12-22T07:12:23.744Z [omega] workflow.started workflow="night-shift-crew" run="workflow_run_41a41b58-437e-42e4-b167-b08cbcb020fd" node=""
+2026-12-22T07:12:23.746Z [omega] workflow.step.started node="input" kind="input" attempt=1
+2026-12-22T07:12:23.752Z [omega] workflow.step.finished node="input" kind="input" attempt=1
+2026-12-22T07:12:23.756Z [omega] checkpointed superstep=0 phase="after_superstep" completed=1 next="recall_memory"
+2026-12-22T07:12:23.756Z [omega] workflow.step.started node="recall_memory" kind="tool" attempt=1
+2026-12-22T07:12:23.808Z [omega] workflow.step.finished node="recall_memory" kind="tool" attempt=1
+2026-12-22T07:12:23.809Z [omega] checkpointed superstep=1 phase="after_superstep" completed=2 next="gate_before"
+2026-12-22T07:12:23.810Z [omega] workflow.step.started node="gate_before" kind="tool" attempt=1
+2026-12-22T07:12:25.153Z [omega] workflow.step.finished node="gate_before" kind="tool" attempt=1
+2026-12-22T07:12:25.155Z [omega] checkpointed superstep=2 phase="after_superstep" completed=3 next="sonar_findings"
+2026-12-22T07:12:25.156Z [omega] workflow.step.started node="sonar_findings" kind="tool" attempt=1
+2026-12-22T07:12:26.053Z [omega] workflow.step.finished node="sonar_findings" kind="tool" attempt=1
+2026-12-22T07:12:26.054Z [omega] checkpointed superstep=3 phase="after_superstep" completed=4 next="github_issues"
+2026-12-22T07:12:26.055Z [omega] workflow.step.started node="github_issues" kind="tool" attempt=1
+2026-12-22T07:12:27.432Z [omega] workflow.step.finished node="github_issues" kind="tool" attempt=1
+2026-12-22T07:12:27.434Z [omega] checkpointed superstep=4 phase="after_superstep" completed=5 next="select_issue"
+2026-12-22T07:12:27.434Z [omega] workflow.step.started node="select_issue" kind="tool" attempt=1
+2026-12-22T07:12:27.437Z [omega] workflow.step.finished node="select_issue" kind="tool" attempt=1
+2026-12-22T07:12:27.440Z [omega] checkpointed superstep=5 phase="after_superstep" completed=6 next="triage"
+2026-12-22T07:12:27.440Z [omega] workflow.step.started node="triage" kind="agent" attempt=1
+2026-12-22T07:12:39.399Z [omega] workflow.step.finished node="triage" kind="agent" attempt=1
+2026-12-22T07:12:39.401Z [omega] checkpointed superstep=6 phase="after_superstep" completed=7 next="handoff_to_tirion"
+2026-12-22T07:12:39.401Z [omega] workflow.step.started node="handoff_to_tirion" kind="tool" attempt=1
+2026-12-22T07:25:04.064Z [omega] workflow.step.finished node="handoff_to_tirion" kind="tool" attempt=1
+2026-12-22T07:25:04.102Z [omega] checkpointed superstep=7 phase="after_superstep" completed=8 next="run_checks"
+2026-12-22T07:25:04.104Z [omega] workflow.step.started node="run_checks" kind="tool" attempt=1
+2026-12-22T07:25:28.499Z [omega] workflow.step.finished node="run_checks" kind="tool" attempt=1
+2026-12-22T07:25:28.528Z [omega] checkpointed superstep=8 phase="after_superstep" completed=9 next="sonar_scan"
+2026-12-22T07:25:28.531Z [omega] workflow.step.started node="sonar_scan" kind="tool" attempt=1
+2026-12-22T07:28:09.951Z [omega] workflow.step.finished node="sonar_scan" kind="tool" attempt=1
+2026-12-22T07:28:09.964Z [omega] checkpointed superstep=9 phase="after_superstep" completed=10 next="verify_gate"
+2026-12-22T07:28:09.965Z [omega] workflow.step.started node="verify_gate" kind="tool" attempt=1
+2026-12-22T07:28:24.258Z [omega] workflow.step.finished node="verify_gate" kind="tool" attempt=1
+2026-12-22T07:28:24.264Z [omega] checkpointed superstep=10 phase="after_superstep" completed=11 next="findings_after"
+2026-12-22T07:28:24.264Z [omega] workflow.step.started node="findings_after" kind="tool" attempt=1
+2026-12-22T07:28:25.577Z [omega] workflow.step.finished node="findings_after" kind="tool" attempt=1
+2026-12-22T07:28:25.585Z [omega] checkpointed superstep=11 phase="after_superstep" completed=12 next="reporter"
+2026-12-22T07:28:25.585Z [omega] workflow.step.started node="reporter" kind="agent" attempt=1
+2026-12-22T07:28:53.806Z [omega] workflow.step.finished node="reporter" kind="agent" attempt=1
+2026-12-22T07:28:53.822Z [omega] checkpointed superstep=12 phase="after_superstep" completed=13 next="write_report"
+2026-12-22T07:28:53.823Z [omega] workflow.step.started node="write_report" kind="tool" attempt=1
+2026-12-22T07:28:53.832Z [omega] workflow.step.finished node="write_report" kind="tool" attempt=1
+2026-12-22T07:28:53.835Z [omega] checkpointed superstep=13 phase="after_superstep" completed=14 next="remember_run"
+2026-12-22T07:28:53.836Z [omega] workflow.step.started node="remember_run" kind="tool" attempt=1
+2026-12-22T07:28:54.604Z [omega] workflow.step.finished node="remember_run" kind="tool" attempt=1
+2026-12-22T07:28:54.613Z [omega] checkpointed superstep=14 phase="after_superstep" completed=15 next="final"
+2026-12-22T07:28:54.614Z [omega] workflow.step.started node="final" kind="output" attempt=1
+2026-12-22T07:28:54.620Z [omega] workflow.step.finished node="final" kind="output" attempt=1
+2026-12-22T07:28:54.630Z [omega] checkpointed superstep=15 phase="after_superstep" completed=16 next=""
+2026-12-22T07:28:54.641Z [omega] checkpointed superstep=15 phase="finished" completed=16 next=""
+2026-12-22T07:28:54.646Z [omega] workflow.finished workflow="night-shift-crew" run="workflow_run_41a41b58-437e-42e4-b167-b08cbcb020fd" node=""
+2026-12-22T07:28:54.653Z [cycle] completed runId="overnight-2026-12-22" cycle=1 status="succeeded" gateBefore="OK" gateAfter="OK" issue="GH-5" report="/home/sameer/Music/NIGHT_SHIFT/reports/morning-2026-12-22.md" error=""
+2026-12-22T07:28:54.654Z [overnight] cycle.end runId="overnight-2026-12-22" cycle=1 ok=true status="succeeded" issue="GH-5" gateBefore="OK" gateAfter="OK" cyclesCompleted=1 cyclesFailed=0
+2026-12-22T07:28:54.670Z [heartbeat] alive runId="overnight-2026-12-22" elapsedSeconds=990.962 progressPercent=3.4 cyclesCompleted=1 cyclesFailed=0 beats=1
+2026-12-22T07:33:54.671Z [heartbeat] alive runId="overnight-2026-12-22" elapsedSeconds=1290.963 progressPercent=4.5 cyclesCompleted=1 cyclesFailed=0 beats=2
+2026-12-22T07:38:54.672Z [heartbeat] alive runId="overnight-2026-12-22" elapsedSeconds=1590.964 progressPercent=5.5 cyclesCompleted=1 cyclesFailed=0 beats=3
+2026-12-22T07:43:54.668Z [heartbeat] alive runId="overnight-2026-12-22" elapsedSeconds=1890.959 progressPercent=6.6 cyclesCompleted=1 cyclesFailed=0 beats=4
+2026-12-22T07:43:54.669Z [overnight] cycle.start runId="overnight-2026-12-22" cycle=2
+2026-12-22T07:43:54.671Z [cycle] starting runId="overnight-2026-12-22" cycle=2 model="opencode-go" offline=false tirion=true branch="main"
+2026-12-22T07:43:54.706Z [omega] workflow.started workflow="night-shift-crew" run="workflow_run_65d051a1-0ff0-4f75-836e-9808224325d2" node=""
+2026-12-22T07:43:54.706Z [omega] workflow.step.started node="input" kind="input" attempt=1
+2026-12-22T07:43:54.707Z [omega] workflow.step.finished node="input" kind="input" attempt=1
+2026-12-22T07:43:54.708Z [omega] checkpointed superstep=0 phase="after_superstep" completed=1 next="recall_memory"
+2026-12-22T07:43:54.708Z [omega] workflow.step.started node="recall_memory" kind="tool" attempt=1
+2026-12-22T07:43:54.745Z [omega] workflow.step.finished node="recall_memory" kind="tool" attempt=1
+2026-12-22T07:43:54.746Z [omega] checkpointed superstep=1 phase="after_superstep" completed=2 next="gate_before"
+2026-12-22T07:43:54.746Z [omega] workflow.step.started node="gate_before" kind="tool" attempt=1
+2026-12-22T07:43:55.478Z [omega] workflow.step.finished node="gate_before" kind="tool" attempt=1
+2026-12-22T07:43:55.480Z [omega] checkpointed superstep=2 phase="after_superstep" completed=3 next="sonar_findings"
+2026-12-22T07:43:55.480Z [omega] workflow.step.started node="sonar_findings" kind="tool" attempt=1
+2026-12-22T07:43:55.942Z [omega] workflow.step.finished node="sonar_findings" kind="tool" attempt=1
+2026-12-22T07:43:55.943Z [omega] checkpointed superstep=3 phase="after_superstep" completed=4 next="github_issues"
+2026-12-22T07:43:55.943Z [omega] workflow.step.started node="github_issues" kind="tool" attempt=1
+2026-12-22T07:43:56.885Z [omega] workflow.step.finished node="github_issues" kind="tool" attempt=1
+2026-12-22T07:43:56.887Z [omega] checkpointed superstep=4 phase="after_superstep" completed=5 next="select_issue"
+2026-12-22T07:43:56.887Z [omega] workflow.step.started node="select_issue" kind="tool" attempt=1
+2026-12-22T07:43:56.890Z [omega] workflow.step.finished node="select_issue" kind="tool" attempt=1
+2026-12-22T07:43:56.895Z [omega] checkpointed superstep=5 phase="after_superstep" completed=6 next="triage"
+2026-12-22T07:43:56.896Z [omega] workflow.step.started node="triage" kind="agent" attempt=1
+2026-12-22T07:44:01.050Z [omega] workflow.step.finished node="triage" kind="agent" attempt=1
+2026-12-22T07:44:01.052Z [omega] checkpointed superstep=6 phase="after_superstep" completed=7 next="handoff_to_tirion"
+2026-12-22T07:44:01.053Z [omega] workflow.step.started node="handoff_to_tirion" kind="tool" attempt=1
+2026-12-22T07:53:43.316Z [omega] workflow.step.finished node="handoff_to_tirion" kind="tool" attempt=1
+2026-12-22T07:53:43.330Z [omega] checkpointed superstep=7 phase="after_superstep" completed=8 next="run_checks"
+2026-12-22T07:53:43.334Z [omega] workflow.step.started node="run_checks" kind="tool" attempt=1
+2026-12-22T07:54:05.255Z [omega] workflow.step.finished node="run_checks" kind="tool" attempt=1
+2026-12-22T07:54:05.267Z [omega] checkpointed superstep=8 phase="after_superstep" completed=9 next="sonar_scan"
+2026-12-22T07:54:05.267Z [omega] workflow.step.started node="sonar_scan" kind="tool" attempt=1
+2026-12-22T08:18:00.396Z [overnight] resumed runId="overnight-2026-12-22" elapsedSeconds=3936.688 deadlineAt="2026-12-22T15:12:23.708Z" cyclesStarted=2 cyclesCompleted=1 beats=4 pid=15599
+2026-12-22T08:18:00.400Z [overnight] cycle.resume runId="overnight-2026-12-22" cycle=2 phase="after_superstep" superstep=8 completed=9 next="sonar_scan"
+2026-12-22T08:18:00.401Z [resume] starting runId="overnight-2026-12-22" cycle=2 phase="after_superstep" superstep=8 completed=9 next="sonar_scan"
+2026-12-22T08:18:00.425Z [omega] workflow.started workflow="night-shift-crew" run="workflow_run_0e2fc004-93fe-40a6-a73d-ceea4c0be894" node=""
+2026-12-22T08:18:00.427Z [omega] workflow.step.started node="sonar_scan" kind="tool" attempt=1
+2026-12-22T08:19:54.267Z [omega] workflow.step.finished node="sonar_scan" kind="tool" attempt=1
+2026-12-22T08:19:54.274Z [omega] checkpointed superstep=9 phase="after_superstep" completed=10 next="verify_gate"
+2026-12-22T08:19:54.275Z [omega] workflow.step.started node="verify_gate" kind="tool" attempt=1
+2026-12-22T08:19:54.801Z [omega] workflow.step.finished node="verify_gate" kind="tool" attempt=1
+2026-12-22T08:19:54.812Z [omega] checkpointed superstep=10 phase="after_superstep" completed=11 next="findings_after"
+2026-12-22T08:19:54.813Z [omega] workflow.step.started node="findings_after" kind="tool" attempt=1
+2026-12-22T08:19:55.367Z [omega] workflow.step.finished node="findings_after" kind="tool" attempt=1
+2026-12-22T08:19:55.378Z [omega] checkpointed superstep=11 phase="after_superstep" completed=12 next="reporter"
+2026-12-22T08:19:55.378Z [omega] workflow.step.started node="reporter" kind="agent" attempt=1
+2026-12-22T08:20:01.707Z [omega] workflow.step.finished node="reporter" kind="agent" attempt=1
+2026-12-22T08:20:01.710Z [omega] checkpointed superstep=12 phase="after_superstep" completed=13 next="write_report"
+2026-12-22T08:20:01.710Z [omega] workflow.step.started node="write_report" kind="tool" attempt=1
+2026-12-22T08:20:01.715Z [omega] workflow.step.finished node="write_report" kind="tool" attempt=1
+2026-12-22T08:20:01.720Z [omega] checkpointed superstep=13 phase="after_superstep" completed=14 next="remember_run"
+2026-12-22T08:20:01.720Z [omega] workflow.step.started node="remember_run" kind="tool" attempt=1
+2026-12-22T08:20:02.122Z [omega] workflow.step.finished node="remember_run" kind="tool" attempt=1
+2026-12-22T08:20:02.126Z [omega] checkpointed superstep=14 phase="after_superstep" completed=15 next="final"
+2026-12-22T08:20:02.127Z [omega] workflow.step.started node="final" kind="output" attempt=1
+2026-12-22T08:20:02.131Z [omega] workflow.step.finished node="final" kind="output" attempt=1
+2026-12-22T08:20:02.134Z [omega] checkpointed superstep=15 phase="after_superstep" completed=16 next=""
+2026-12-22T08:20:02.138Z [omega] checkpointed superstep=15 phase="finished" completed=16 next=""
+2026-12-22T08:20:02.139Z [omega] workflow.finished workflow="night-shift-crew" run="workflow_run_0e2fc004-93fe-40a6-a73d-ceea4c0be894" node=""
+2026-12-22T08:20:02.140Z [cycle] completed runId="overnight-2026-12-22" cycle=2 status="succeeded" gateBefore="OK" gateAfter="OK" issue="GH-4" report="/home/sameer/Music/NIGHT_SHIFT/reports/morning-2026-12-22.md" error=""
+2026-12-22T08:20:02.142Z [overnight] cycle.end runId="overnight-2026-12-22" cycle=2 ok=true status="succeeded" issue="GH-4" gateBefore="OK" gateAfter="OK" cyclesCompleted=2 cyclesFailed=0
+2026-12-22T08:20:02.142Z [overnight] cycle.resumed.end runId="overnight-2026-12-22" cycle=2 ok=true status="succeeded" gateAfter="OK" issue="GH-4"
+2026-12-22T08:23:00.398Z [heartbeat] alive runId="overnight-2026-12-22" elapsedSeconds=4236.689 progressPercent=14.7 cyclesCompleted=2 cyclesFailed=0 beats=5
+2026-12-22T08:28:00.398Z [heartbeat] alive runId="overnight-2026-12-22" elapsedSeconds=4536.69 progressPercent=15.8 cyclesCompleted=2 cyclesFailed=0 beats=6
+2026-12-22T08:33:00.399Z [heartbeat] alive runId="overnight-2026-12-22" elapsedSeconds=4836.691 progressPercent=16.8 cyclesCompleted=2 cyclesFailed=0 beats=7
+2026-12-22T08:35:02.144Z [heartbeat] alive runId="overnight-2026-12-22" elapsedSeconds=4958.435 progressPercent=17.2 cyclesCompleted=2 cyclesFailed=0 beats=8
+2026-12-22T08:35:02.146Z [overnight] cycle.start runId="overnight-2026-12-22" cycle=3
+2026-12-22T08:35:02.148Z [cycle] starting runId="overnight-2026-12-22" cycle=3 model="opencode-go" offline=false tirion=true branch="main"
+2026-12-22T08:35:02.155Z [omega] workflow.started workflow="night-shift-crew" run="workflow_run_7e9e811a-92dc-4e1d-9548-8089ad6bd4d1" node=""
+2026-12-22T08:35:02.155Z [omega] workflow.step.started node="input" kind="input" attempt=1
+2026-12-22T08:35:02.156Z [omega] workflow.step.finished node="input" kind="input" attempt=1
+2026-12-22T08:35:02.157Z [omega] checkpointed superstep=0 phase="after_superstep" completed=1 next="recall_memory"
+2026-12-22T08:35:02.158Z [omega] workflow.step.started node="recall_memory" kind="tool" attempt=1
+2026-12-22T08:35:02.216Z [omega] workflow.step.finished node="recall_memory" kind="tool" attempt=1
+2026-12-22T08:35:02.217Z [omega] checkpointed superstep=1 phase="after_superstep" completed=2 next="gate_before"
+2026-12-22T08:35:02.217Z [omega] workflow.step.started node="gate_before" kind="tool" attempt=1
+2026-12-22T08:35:03.113Z [omega] workflow.step.finished node="gate_before" kind="tool" attempt=1
+2026-12-22T08:35:03.115Z [omega] checkpointed superstep=2 phase="after_superstep" completed=3 next="sonar_findings"
+2026-12-22T08:35:03.115Z [omega] workflow.step.started node="sonar_findings" kind="tool" attempt=1
+2026-12-22T08:35:03.647Z [omega] workflow.step.finished node="sonar_findings" kind="tool" attempt=1
+2026-12-22T08:35:03.649Z [omega] checkpointed superstep=3 phase="after_superstep" completed=4 next="github_issues"
+2026-12-22T08:35:03.650Z [omega] workflow.step.started node="github_issues" kind="tool" attempt=1
+2026-12-22T08:35:05.170Z [omega] workflow.step.finished node="github_issues" kind="tool" attempt=1
+2026-12-22T08:35:05.171Z [omega] checkpointed superstep=4 phase="after_superstep" completed=5 next="select_issue"
+2026-12-22T08:35:05.172Z [omega] workflow.step.started node="select_issue" kind="tool" attempt=1
+2026-12-22T08:35:05.174Z [omega] workflow.step.finished node="select_issue" kind="tool" attempt=1
+2026-12-22T08:35:05.175Z [omega] checkpointed superstep=5 phase="after_superstep" completed=6 next="triage"
+2026-12-22T08:35:05.176Z [omega] workflow.step.started node="triage" kind="agent" attempt=1
+2026-12-22T08:35:09.162Z [omega] workflow.step.finished node="triage" kind="agent" attempt=1
+2026-12-22T08:35:09.168Z [omega] checkpointed superstep=6 phase="after_superstep" completed=7 next="handoff_to_tirion"
+2026-12-22T08:35:09.168Z [omega] workflow.step.started node="handoff_to_tirion" kind="tool" attempt=1
+2026-12-22T08:43:17.362Z [omega] workflow.step.finished node="handoff_to_tirion" kind="tool" attempt=1
+2026-12-22T08:43:17.368Z [omega] checkpointed superstep=7 phase="after_superstep" completed=8 next="run_checks"
+2026-12-22T08:43:17.369Z [omega] workflow.step.started node="run_checks" kind="tool" attempt=1
+2026-12-22T08:43:50.603Z [omega] workflow.step.finished node="run_checks" kind="tool" attempt=1
+2026-12-22T08:43:50.616Z [omega] checkpointed superstep=8 phase="after_superstep" completed=9 next="sonar_scan"
+2026-12-22T08:43:50.616Z [omega] workflow.step.started node="sonar_scan" kind="tool" attempt=1
+2026-12-22T08:47:17.950Z [omega] workflow.step.finished node="sonar_scan" kind="tool" attempt=1
+2026-12-22T08:47:18.167Z [omega] checkpointed superstep=9 phase="after_superstep" completed=10 next="verify_gate"
+2026-12-22T08:47:18.191Z [omega] workflow.step.started node="verify_gate" kind="tool" attempt=1
+2026-12-22T08:47:19.825Z [omega] workflow.step.finished node="verify_gate" kind="tool" attempt=1
+2026-12-22T08:47:19.851Z [omega] checkpointed superstep=10 phase="after_superstep" completed=11 next="findings_after"
+2026-12-22T08:47:19.857Z [omega] workflow.step.started node="findings_after" kind="tool" attempt=1
+2026-12-22T08:47:20.323Z [omega] workflow.step.finished node="findings_after" kind="tool" attempt=1
+2026-12-22T08:47:20.352Z [omega] checkpointed superstep=11 phase="after_superstep" completed=12 next="reporter"
+2026-12-22T08:47:20.353Z [omega] workflow.step.started node="reporter" kind="agent" attempt=1
+2026-12-22T08:47:27.219Z [omega] workflow.step.finished node="reporter" kind="agent" attempt=1
+2026-12-22T08:47:27.249Z [omega] checkpointed superstep=12 phase="after_superstep" completed=13 next="write_report"
+2026-12-22T08:47:27.250Z [omega] workflow.step.started node="write_report" kind="tool" attempt=1
+2026-12-22T08:47:27.282Z [omega] workflow.step.finished node="write_report" kind="tool" attempt=1
+2026-12-22T08:47:27.315Z [omega] checkpointed superstep=13 phase="after_superstep" completed=14 next="remember_run"
+2026-12-22T08:47:27.316Z [omega] workflow.step.started node="remember_run" kind="tool" attempt=1
+2026-12-22T08:47:29.290Z [omega] workflow.step.finished node="remember_run" kind="tool" attempt=1
+2026-12-22T08:47:29.383Z [omega] checkpointed superstep=14 phase="after_superstep" completed=15 next="final"
+2026-12-22T08:47:29.389Z [omega] workflow.step.started node="final" kind="output" attempt=1
+2026-12-22T08:47:29.448Z [omega] workflow.step.finished node="final" kind="output" attempt=1
+2026-12-22T08:47:29.530Z [omega] checkpointed superstep=15 phase="after_superstep" completed=16 next=""
+2026-12-22T08:47:29.547Z [omega] checkpointed superstep=15 phase="finished" completed=16 next=""
+2026-12-22T08:47:29.548Z [omega] workflow.finished workflow="night-shift-crew" run="workflow_run_7e9e811a-92dc-4e1d-9548-8089ad6bd4d1" node=""
+2026-12-22T08:47:29.553Z [cycle] completed runId="overnight-2026-12-22" cycle=3 status="succeeded" gateBefore="OK" gateAfter="OK" issue="GH-3" report="/home/sameer/Music/NIGHT_SHIFT/reports/morning-2026-12-22.md" error=""
+2026-12-22T08:47:29.554Z [overnight] cycle.end runId="overnight-2026-12-22" cycle=3 ok=true status="succeeded" issue="GH-3" gateBefore="OK" gateAfter="OK" cyclesCompleted=3 cyclesFailed=0
+2026-12-22T08:47:29.561Z [heartbeat] alive runId="overnight-2026-12-22" elapsedSeconds=5705.853 progressPercent=19.8 cyclesCompleted=3 cyclesFailed=0 beats=9
+2026-12-22T08:52:29.563Z [heartbeat] alive runId="overnight-2026-12-22" elapsedSeconds=6005.854 progressPercent=20.9 cyclesCompleted=3 cyclesFailed=0 beats=10
+2026-12-22T08:57:29.563Z [heartbeat] alive runId="overnight-2026-12-22" elapsedSeconds=6305.855 progressPercent=21.9 cyclesCompleted=3 cyclesFailed=0 beats=11
+2026-12-22T09:02:29.558Z [heartbeat] alive runId="overnight-2026-12-22" elapsedSeconds=6605.849 progressPercent=22.9 cyclesCompleted=3 cyclesFailed=0 beats=12
+2026-12-22T09:02:29.559Z [overnight] cycle.start runId="overnight-2026-12-22" cycle=4
+2026-12-22T09:02:29.560Z [cycle] starting runId="overnight-2026-12-22" cycle=4 model="opencode-go" offline=false tirion=true branch="main"
+2026-12-22T09:02:29.563Z [omega] workflow.started workflow="night-shift-crew" run="workflow_run_859958de-2247-4e5b-82f2-7ad552913966" node=""
+2026-12-22T09:02:29.564Z [omega] workflow.step.started node="input" kind="input" attempt=1
+2026-12-22T09:02:29.564Z [omega] workflow.step.finished node="input" kind="input" attempt=1
+2026-12-22T09:02:29.565Z [omega] checkpointed superstep=0 phase="after_superstep" completed=1 next="recall_memory"
+2026-12-22T09:02:29.565Z [omega] workflow.step.started node="recall_memory" kind="tool" attempt=1
+2026-12-22T09:02:29.580Z [omega] workflow.step.finished node="recall_memory" kind="tool" attempt=1
+2026-12-22T09:02:29.581Z [omega] checkpointed superstep=1 phase="after_superstep" completed=2 next="gate_before"
+2026-12-22T09:02:29.581Z [omega] workflow.step.started node="gate_before" kind="tool" attempt=1
+2026-12-22T09:02:29.990Z [omega] workflow.step.finished node="gate_before" kind="tool" attempt=1
+2026-12-22T09:02:29.992Z [omega] checkpointed superstep=2 phase="after_superstep" completed=3 next="sonar_findings"
+2026-12-22T09:02:29.992Z [omega] workflow.step.started node="sonar_findings" kind="tool" attempt=1
+2026-12-22T09:02:30.330Z [omega] workflow.step.finished node="sonar_findings" kind="tool" attempt=1
+2026-12-22T09:02:30.331Z [omega] checkpointed superstep=3 phase="after_superstep" completed=4 next="github_issues"
+2026-12-22T09:02:30.331Z [omega] workflow.step.started node="github_issues" kind="tool" attempt=1
+2026-12-22T09:02:31.027Z [omega] workflow.step.finished node="github_issues" kind="tool" attempt=1
+2026-12-22T09:02:31.030Z [omega] checkpointed superstep=4 phase="after_superstep" completed=5 next="select_issue"
+2026-12-22T09:02:31.030Z [omega] workflow.step.started node="select_issue" kind="tool" attempt=1
+2026-12-22T09:02:31.033Z [omega] workflow.step.finished node="select_issue" kind="tool" attempt=1
+2026-12-22T09:02:31.035Z [omega] checkpointed superstep=5 phase="after_superstep" completed=6 next="triage"
+2026-12-22T09:02:31.035Z [omega] workflow.step.started node="triage" kind="agent" attempt=1
+2026-12-22T09:02:31.460Z [omega] workflow.step.failed node="triage" kind="agent" attempt=1 error="…ts in 3d 2h). To keep going now, an owner or admin can turn on Use balance at https://opencode.ai/console/org_01M70JD38KE7WMXVTNAPRDK3XQ/go (it switches back to your Go allowance when the limit resets).\"},\"metadata\":{\"workspace\":\"org_01M70JD38KE7WMXVTNAPRDK3XQ\",\"limitName\":\"monthly\",\"product\":\"go\"}}"
+2026-12-22T09:02:31.462Z [omega] checkpointed superstep=6 phase="failed" completed=6 next=""
+2026-12-22T09:02:31.466Z [omega] workflow.failed workflow="night-shift-crew" run="workflow_run_859958de-2247-4e5b-82f2-7ad552913966" node=""
+2026-12-22T09:02:31.468Z [cycle] failed runId="overnight-2026-12-22" cycle=4 status="failed" gateBefore="OK" gateAfter="n/a" issue="none" report="none" error="Model provider opencode-go failed: 429 {\"type\":\"error\",\"error\":{\"type\":\"GoUsageLimitError\",\"message\":\"OpenCode Go usage limit reached (monthly, resets in 3d 2h). To keep going now, an owner or admin can turn on Use balance at https://opencode.ai/console/org_01M70JD38KE7WMXVTNAPRDK3XQ/go (it switches back to your Go allowance when the limit resets).\"},\"metadata\":{\"workspace\":\"org_01M70JD38KE7WMXVTNAPRDK3XQ\",\"limitName\":\"monthly\",\"product\":\"go\"}}"
+2026-12-22T09:02:31.468Z [overnight] cycle.end runId="overnight-2026-12-22" cycle=4 ok=false status="failed" issue="none" gateBefore="OK" gateAfter="n/a" cyclesCompleted=3 cyclesFailed=1
+2026-12-22T09:07:29.558Z [heartbeat] alive runId="overnight-2026-12-22" elapsedSeconds=6905.85 progressPercent=24 cyclesCompleted=3 cyclesFailed=1 beats=13

@@ -26,10 +26,15 @@ function withoutTrailingSlashes(url) {
 /** Build the crew configuration from environment variables. */
 export function loadConfig(env = process.env, overrides = {}) {
   const rootDir = resolve(overrides.rootDir ?? env.NIGHT_SHIFT_ROOT_DIR ?? REPO_ROOT);
-  const hasKey = Boolean(env.OPENCODE_API_KEY);
-  const modelMode = overrides.modelMode ?? env.NIGHT_SHIFT_MODEL ?? (hasKey ? "opencode-go" : "scripted");
-  const liveModel = modelMode === "opencode-go";
-  const scripted = modelMode === "scripted";
+  const hasOpenCodeKey = Boolean(env.OPENCODE_API_KEY);
+  const hasCompatibleKey = Boolean(env.NIGHT_SHIFT_MODEL_API_KEY);
+  const modelMode =
+    overrides.modelMode ??
+    env.NIGHT_SHIFT_MODEL ??
+    (hasOpenCodeKey ? "opencode-go" : hasCompatibleKey ? "openai-compatible" : "scripted");
+  const liveModel = modelMode === "opencode-go" || modelMode === "openai-compatible";
+  const openaiCompatible = modelMode === "openai-compatible";
+  const scripted = !liveModel;
   const offline = overrides.offline ?? boolOr(env.NIGHT_SHIFT_OFFLINE, scripted);
   const tirionEnabled = overrides.tirionEnabled ?? boolOr(env.NIGHT_SHIFT_ENABLE_TIRION, liveModel);
 
@@ -40,10 +45,14 @@ export function loadConfig(env = process.env, overrides = {}) {
     reportsDir: resolve(rootDir, overrides.reportsDir ?? env.NIGHT_SHIFT_REPORTS_DIR ?? "reports"),
     model: {
       mode: modelMode,
-      id: liveModel ? "opencode-go" : "scripted",
-      name: env.OPENCODE_MODEL ?? "deepseek-v4.1-flash",
-      baseUrl: env.OPENCODE_BASE_URL ?? "https://opencode.ai/inference/go/v1",
-      apiKey: env.OPENCODE_API_KEY ?? "",
+      id: liveModel ? modelMode : "scripted",
+      name: openaiCompatible
+        ? env.NIGHT_SHIFT_MODEL_NAME ?? "qwen2.5:1.5b"
+        : env.OPENCODE_MODEL ?? "deepseek-v4.1-flash",
+      baseUrl: openaiCompatible
+        ? env.NIGHT_SHIFT_MODEL_BASE_URL ?? "http://127.0.0.1:11434/v1"
+        : env.OPENCODE_BASE_URL ?? "https://opencode.ai/inference/go/v1",
+      apiKey: openaiCompatible ? env.NIGHT_SHIFT_MODEL_API_KEY ?? "ollama" : env.OPENCODE_API_KEY ?? "",
       session: env.OPENCODE_SESSION ?? "omega-night-shift",
       timeoutMs: numberOr(env.NIGHT_SHIFT_MODEL_TIMEOUT_MS, 120_000)
     },

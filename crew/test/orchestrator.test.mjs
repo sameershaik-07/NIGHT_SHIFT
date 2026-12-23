@@ -46,12 +46,14 @@ test("buildWorkflow defines the deterministic tools and both Omega agents", () =
     "sonar_findings",
     "github_issues",
     "select_issue",
+    "triage_facts",
     "triage",
     "handoff_to_tirion",
     "run_checks",
     "sonar_scan",
     "verify_gate",
     "findings_after",
+    "report_facts",
     "reporter",
     "write_report",
     "remember_run",
@@ -121,7 +123,7 @@ test("runCycle completes the whole offline workflow and records evidence", async
     assert.equal(existsSync(summary.reportPath), true);
     assert.match(readFileSync(summary.reportPath, "utf8"), /Night Shift Morning Report/);
     assert.equal(typeof summary.memoryId, "string");
-    assert.equal(summary.steps.length, 16);
+    assert.equal(summary.steps.length, 18);
     const cycleDir = cycleDirFor(config, "cycle-test", 1);
     assert.equal(readCheckpoint(cycleDir).checkpoint.phase, "finished");
     assert.equal(existsSync(join(cycleDir, "summary.json")), true);

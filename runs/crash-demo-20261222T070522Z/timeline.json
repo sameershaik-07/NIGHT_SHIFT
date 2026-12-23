@@ -1,0 +1,74 @@
+{
+  "ok": true,
+  "startedAt": "2026-12-22T07:05:22.566Z",
+  "finishedAt": "2026-12-22T07:05:28.613Z",
+  "evidenceDir": "/home/sameer/Music/NIGHT_SHIFT/runs/crash-demo-20261222T070522Z",
+  "crash": {
+    "code": null,
+    "signal": "SIGKILL"
+  },
+  "preResume": {
+    "checkpointId": "workflow_checkpoint_fa820160-ae88-4666-a943-83e2512d522c",
+    "checkpointPhase": "after_superstep",
+    "checkpointSuperstep": 6,
+    "completedNodes": 7,
+    "completedNodeIds": [
+      "input",
+      "recall_memory",
+      "gate_before",
+      "sonar_findings",
+      "github_issues",
+      "select_issue",
+      "triage"
+    ],
+    "nextNodes": [
+      "handoff_to_tirion"
+    ],
+    "checkpointLines": 7,
+    "tirionCalls": 1
+  },
+  "resume": {
+    "resumedFromSuperstep": 6,
+    "resumedFromPhase": "after_superstep",
+    "workflowStatus": "succeeded",
+    "ok": true,
+    "workflowRunId": "workflow_run_e8fe19e5-f783-4ee5-8c24-d52184a94b30",
+    "finalSuperstep": 15,
+    "appendedCheckpointSupersteps": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      15
+    ],
+    "tirionCalls": 2,
+    "changedFiles": [
+      "app/service.js"
+    ],
+    "handoffDurationSeconds": 0.21,
+    "reportPath": "/tmp/night-shift-crash-cRKCnD/workspace/reports/morning-2026-12-22.md",
+    "memoryId": "mem_7371adff-ef52-464d-a847-e0f05b043f4b",
+    "error": null
+  },
+  "assertions": {
+    "crashedBySigkill": true,
+    "checkpointPersistedBeforeCrash": true,
+    "noReportBeforeResume": true,
+    "tirionCalledOnceBeforeCrash": true,
+    "tirionCalledAgainOnResume": true,
+    "resumedWorkflowSucceeded": true,
+    "resumedFromSameCycle": true,
+    "completedSuperstepsNotReplayed": true,
+    "handoffAppliedChange": true,
+    "changedFileIsService": true,
+    "serviceIsFixed": true,
+    "reportWrittenAfterResume": true,
+    "memoryEpisodeWrittenOnce": true,
+    "finalCheckpointFinished": true
+  }
+}

@@ -218,7 +218,9 @@ export async function runOvernight(config, options = {}) {
       cyclesCompleted: status.cyclesCompleted,
       cyclesFailed: status.cyclesFailed,
       beats: status.beats ?? 0,
-      pid: process.pid
+      pid: process.pid,
+      model: config.model.mode,
+      modelName: config.model.name
     });
     logger.log("overnight", "resumed", {
       runId,
@@ -227,7 +229,9 @@ export async function runOvernight(config, options = {}) {
       cyclesStarted: status.cyclesStarted,
       cyclesCompleted: status.cyclesCompleted,
       beats: status.beats ?? 0,
-      pid: process.pid
+      pid: process.pid,
+      model: config.model.mode,
+      modelName: config.model.name
     });
   } else {
     logger.record("overnight.started", {

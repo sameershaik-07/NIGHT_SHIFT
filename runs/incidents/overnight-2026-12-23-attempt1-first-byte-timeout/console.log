@@ -1,0 +1,32 @@
+2026-12-23T05:07:08.237Z [overnight] starting runId="overnight-2026-12-23" hours=8 durationSeconds=28800 cycleSeconds=900 heartbeatSeconds=300 model="openai-compatible" offline=false branch="main"
+2026-12-23T05:07:08.240Z [overnight] cycle.start runId="overnight-2026-12-23" cycle=1
+2026-12-23T05:07:08.245Z [cycle] starting runId="overnight-2026-12-23" cycle=1 model="openai-compatible" offline=false tirion=true branch="main"
+2026-12-23T05:07:08.299Z [omega] workflow.started workflow="night-shift-crew" run="workflow_run_f9765d51-2ce6-44f6-87d1-74470a8248ad" node=""
+2026-12-23T05:07:08.302Z [omega] workflow.step.started node="input" kind="input" attempt=1
+2026-12-23T05:07:08.312Z [omega] workflow.step.finished node="input" kind="input" attempt=1
+2026-12-23T05:07:08.316Z [omega] checkpointed superstep=0 phase="after_superstep" completed=1 next="recall_memory"
+2026-12-23T05:07:08.318Z [omega] workflow.step.started node="recall_memory" kind="tool" attempt=1
+2026-12-23T05:07:08.434Z [omega] workflow.step.finished node="recall_memory" kind="tool" attempt=1
+2026-12-23T05:07:08.436Z [omega] checkpointed superstep=1 phase="after_superstep" completed=2 next="gate_before"
+2026-12-23T05:07:08.437Z [omega] workflow.step.started node="gate_before" kind="tool" attempt=1
+2026-12-23T05:07:15.216Z [omega] workflow.step.finished node="gate_before" kind="tool" attempt=1
+2026-12-23T05:07:15.219Z [omega] checkpointed superstep=2 phase="after_superstep" completed=3 next="sonar_findings"
+2026-12-23T05:07:15.219Z [omega] workflow.step.started node="sonar_findings" kind="tool" attempt=1
+2026-12-23T05:07:15.748Z [omega] workflow.step.finished node="sonar_findings" kind="tool" attempt=1
+2026-12-23T05:07:15.750Z [omega] checkpointed superstep=3 phase="after_superstep" completed=4 next="github_issues"
+2026-12-23T05:07:15.751Z [omega] workflow.step.started node="github_issues" kind="tool" attempt=1
+2026-12-23T05:07:17.637Z [omega] workflow.step.finished node="github_issues" kind="tool" attempt=1
+2026-12-23T05:07:17.640Z [omega] checkpointed superstep=4 phase="after_superstep" completed=5 next="select_issue"
+2026-12-23T05:07:17.641Z [omega] workflow.step.started node="select_issue" kind="tool" attempt=1
+2026-12-23T05:07:17.647Z [omega] workflow.step.finished node="select_issue" kind="tool" attempt=1
+2026-12-23T05:07:17.654Z [omega] checkpointed superstep=5 phase="after_superstep" completed=6 next="triage"
+2026-12-23T05:07:17.654Z [omega] workflow.step.started node="triage" kind="agent" attempt=1
+2026-12-23T05:09:18.054Z [omega] workflow.step.failed node="triage" kind="agent" attempt=1 error="…openai-compatible sent no first byte of its streamed answer within 60 s (firstByteTimeoutMs; 2 attempts, each stalled). Send the turn again, or pick another model. To wait longer, raise firstByteTimeoutMs on the provider or set OMEGA_MODEL_FIRST_BYTE_TIMEOUT_MS (milliseconds; 0 turns the limit off)."
+2026-12-23T05:09:18.059Z [omega] checkpointed superstep=6 phase="failed" completed=6 next=""
+2026-12-23T05:09:18.065Z [omega] workflow.failed workflow="night-shift-crew" run="workflow_run_f9765d51-2ce6-44f6-87d1-74470a8248ad" node=""
+2026-12-23T05:09:18.069Z [cycle] failed runId="overnight-2026-12-23" cycle=1 status="failed" gateBefore="OK" gateAfter="n/a" issue="none" report="none" error="Model stream stalled: Model provider openai-compatible sent no first byte of its streamed answer within 60 s (firstByteTimeoutMs; 2 attempts, each stalled). Send the turn again, or pick another model. To wait longer, raise firstByteTimeoutMs on the provider or set OMEGA_MODEL_FIRST_BYTE_TIMEOUT_MS (milliseconds; 0 turns the limit off)."
+2026-12-23T05:09:18.070Z [overnight] cycle.end runId="overnight-2026-12-23" cycle=1 ok=false status="failed" issue="none" gateBefore="OK" gateAfter="n/a" cyclesCompleted=0 cyclesFailed=1
+2026-12-23T05:12:08.240Z [heartbeat] alive runId="overnight-2026-12-23" elapsedSeconds=300.005 progressPercent=1 cyclesCompleted=0 cyclesFailed=1 beats=1
+2026-12-23T05:12:13.229Z [overnight] stop.requested signal="SIGTERM"
+2026-12-23T05:12:13.246Z [overnight] stopped runId="overnight-2026-12-23" elapsedSeconds=305.01 elapsedHours=0.0847 cyclesStarted=1 cyclesCompleted=0 cyclesFailed=1 beats=1 report="none"
+overnight stopped run=overnight-2026-12-23 elapsed=305.01s cycles=0/1 log=/home/sameer/Music/NIGHT_SHIFT/runs/overnight-2026-12-23/run.log

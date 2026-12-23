@@ -24,6 +24,18 @@ export function buildWorkflow(model) {
           memory: "{{nodes.recall_memory.content}}"
         }
       }),
+      toolStep("triage_facts", "triage_facts", {
+        arguments: {
+          runId: "{{input.runId}}",
+          cycle: "{{input.cycle}}",
+          date: "{{input.date}}",
+          gateBefore: "{{nodes.gate_before.content}}",
+          findings: "{{nodes.sonar_findings.content}}",
+          github: "{{nodes.github_issues.content}}",
+          memory: "{{nodes.recall_memory.content}}",
+          selection: "{{nodes.select_issue.content}}"
+        }
+      }),
       agentStep("triage", triageAgent, { input: triageInput() }),
       toolStep("handoff_to_tirion", "handoff_to_tirion", {
         arguments: {
@@ -44,6 +56,24 @@ export function buildWorkflow(model) {
         }
       }),
       toolStep("findings_after", "sonar_findings", { arguments: {} }),
+      toolStep("report_facts", "report_facts", {
+        arguments: {
+          runId: "{{input.runId}}",
+          cycle: "{{input.cycle}}",
+          date: "{{input.date}}",
+          request: "{{input.request}}",
+          selection: "{{nodes.select_issue.content}}",
+          gateBefore: "{{nodes.gate_before.content}}",
+          findingsBefore: "{{nodes.sonar_findings.content}}",
+          github: "{{nodes.github_issues.content}}",
+          triage: "{{nodes.triage.content}}",
+          handoff: "{{nodes.handoff_to_tirion.content}}",
+          checks: "{{nodes.run_checks.content}}",
+          scan: "{{nodes.sonar_scan.content}}",
+          gateAfter: "{{nodes.verify_gate.content}}",
+          findingsAfter: "{{nodes.findings_after.content}}"
+        }
+      }),
       agentStep("reporter", reporterAgent, { input: reporterInput() }),
       toolStep("write_report", "write_report", {
         arguments: { report: "{{nodes.reporter.content}}" }

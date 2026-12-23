@@ -1,0 +1,32 @@
+2026-12-22T07:05:27.823Z [resume] starting runId="crash-demo" cycle=1 phase="after_superstep" superstep=6 completed=7 next="handoff_to_tirion"
+2026-12-22T07:05:27.873Z [omega] workflow.started workflow="night-shift-crew" run="workflow_run_e8fe19e5-f783-4ee5-8c24-d52184a94b30" node=""
+2026-12-22T07:05:27.877Z [omega] workflow.step.started node="handoff_to_tirion" kind="tool" attempt=1
+2026-12-22T07:05:28.113Z [omega] workflow.step.finished node="handoff_to_tirion" kind="tool" attempt=1
+2026-12-22T07:05:28.117Z [omega] checkpointed superstep=7 phase="after_superstep" completed=8 next="run_checks"
+2026-12-22T07:05:28.118Z [omega] workflow.step.started node="run_checks" kind="tool" attempt=1
+2026-12-22T07:05:28.124Z [omega] workflow.step.finished node="run_checks" kind="tool" attempt=1
+2026-12-22T07:05:28.127Z [omega] checkpointed superstep=8 phase="after_superstep" completed=9 next="sonar_scan"
+2026-12-22T07:05:28.127Z [omega] workflow.step.started node="sonar_scan" kind="tool" attempt=1
+2026-12-22T07:05:28.130Z [omega] workflow.step.finished node="sonar_scan" kind="tool" attempt=1
+2026-12-22T07:05:28.132Z [omega] checkpointed superstep=9 phase="after_superstep" completed=10 next="verify_gate"
+2026-12-22T07:05:28.132Z [omega] workflow.step.started node="verify_gate" kind="tool" attempt=1
+2026-12-22T07:05:28.135Z [omega] workflow.step.finished node="verify_gate" kind="tool" attempt=1
+2026-12-22T07:05:28.136Z [omega] checkpointed superstep=10 phase="after_superstep" completed=11 next="findings_after"
+2026-12-22T07:05:28.137Z [omega] workflow.step.started node="findings_after" kind="tool" attempt=1
+2026-12-22T07:05:28.140Z [omega] workflow.step.finished node="findings_after" kind="tool" attempt=1
+2026-12-22T07:05:28.145Z [omega] checkpointed superstep=11 phase="after_superstep" completed=12 next="reporter"
+2026-12-22T07:05:28.145Z [omega] workflow.step.started node="reporter" kind="agent" attempt=1
+2026-12-22T07:05:28.229Z [omega] workflow.step.finished node="reporter" kind="agent" attempt=1
+2026-12-22T07:05:28.235Z [omega] checkpointed superstep=12 phase="after_superstep" completed=13 next="write_report"
+2026-12-22T07:05:28.235Z [omega] workflow.step.started node="write_report" kind="tool" attempt=1
+2026-12-22T07:05:28.239Z [omega] workflow.step.finished node="write_report" kind="tool" attempt=1
+2026-12-22T07:05:28.242Z [omega] checkpointed superstep=13 phase="after_superstep" completed=14 next="remember_run"
+2026-12-22T07:05:28.242Z [omega] workflow.step.started node="remember_run" kind="tool" attempt=1
+2026-12-22T07:05:28.561Z [omega] workflow.step.finished node="remember_run" kind="tool" attempt=1
+2026-12-22T07:05:28.563Z [omega] checkpointed superstep=14 phase="after_superstep" completed=15 next="final"
+2026-12-22T07:05:28.563Z [omega] workflow.step.started node="final" kind="output" attempt=1
+2026-12-22T07:05:28.570Z [omega] workflow.step.finished node="final" kind="output" attempt=1
+2026-12-22T07:05:28.574Z [omega] checkpointed superstep=15 phase="after_superstep" completed=16 next=""
+2026-12-22T07:05:28.578Z [omega] checkpointed superstep=15 phase="finished" completed=16 next=""
+2026-12-22T07:05:28.580Z [omega] workflow.finished workflow="night-shift-crew" run="workflow_run_e8fe19e5-f783-4ee5-8c24-d52184a94b30" node=""
+2026-12-22T07:05:28.586Z [cycle] completed runId="crash-demo" cycle=1 status="succeeded" gateBefore="ERROR" gateAfter="OK" issue="SAMPLE-1" report="/tmp/night-shift-crash-cRKCnD/workspace/reports/morning-2026-12-22.md" error=""

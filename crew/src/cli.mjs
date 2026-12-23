@@ -22,8 +22,9 @@ Usage:
   npm run list
 
 Environment: copy .env.example to .env. Live mode uses OPENCODE_API_KEY,
-SONAR_TOKEN and Tirion headless; without OPENCODE_API_KEY the crew falls back
-to the deterministic scripted model and offline sample data.
+SONAR_TOKEN and Tirion headless; NIGHT_SHIFT_MODEL=openai-compatible can point
+at a local/remote OpenAI-compatible server; without credentials the crew falls
+back to the deterministic scripted model and offline sample data.
 `;
 
 export function parseArgs(argv = []) {

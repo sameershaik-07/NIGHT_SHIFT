@@ -1,0 +1,11 @@
+diff --git a/app/service.js b/app/service.js
+index 205a061..fe4c7e8 100644
+--- a/app/service.js
++++ b/app/service.js
+@@ -1,5 +1,5 @@
+ export function status() {
+-  return { status: "broken", updatedBy: "crash-demo" };
++  return { status: "fixed", updatedBy: "crash-demo" };
+ }
+ 
+ if (import.meta.url === `file://${process.argv[1]}`) {

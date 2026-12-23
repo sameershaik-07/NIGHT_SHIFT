@@ -1,0 +1,45 @@
+{
+  "ok": false,
+  "runId": "overnight-2026-12-23",
+  "status": "stopped",
+  "resumed": false,
+  "stopSignal": "SIGTERM",
+  "startedAt": "2026-12-23T05:07:08.235Z",
+  "endedAt": "2026-12-23T05:12:13.245Z",
+  "plannedDurationSeconds": 28800,
+  "elapsedSeconds": 305.01,
+  "elapsedHours": 0.0847,
+  "cyclesStarted": 1,
+  "cyclesCompleted": 0,
+  "cyclesFailed": 1,
+  "beats": 1,
+  "runDir": "/home/sameer/Music/NIGHT_SHIFT/runs/overnight-2026-12-23",
+  "logPath": "/home/sameer/Music/NIGHT_SHIFT/runs/overnight-2026-12-23/run.log",
+  "eventsPath": "/home/sameer/Music/NIGHT_SHIFT/runs/overnight-2026-12-23/events.jsonl",
+  "statusPath": "/home/sameer/Music/NIGHT_SHIFT/runs/overnight-2026-12-23/status.json",
+  "reportPath": null,
+  "cycles": [
+    {
+      "cycle": 1,
+      "ok": false,
+      "status": "failed",
+      "issueKey": null,
+      "handoff": {
+        "ok": false,
+        "skipped": false,
+        "changedCount": 0,
+        "error": null
+      },
+      "checks": {
+        "ok": false,
+        "skipped": false,
+        "error": null
+      },
+      "gateBefore": "OK",
+      "gateAfter": null,
+      "findingsAfter": null,
+      "reportPath": null,
+      "error": "Model stream stalled: Model provider openai-compatible sent no first byte of its streamed answer within 60 s (firstByteTimeoutMs; 2 attempts, each stalled). Send the turn again, or pick another model. To wait longer, raise firstByteTimeoutMs on the provider or set OMEGA_MODEL_FIRST_BYTE_TIMEOUT_MS (milliseconds; 0 turns the limit off)."
+    }
+  ]
+}
