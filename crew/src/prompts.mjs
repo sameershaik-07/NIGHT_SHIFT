@@ -1,51 +1,30 @@
 export const TRIAGE_INSTRUCTIONS =
-  "You are the Triage agent of NIGHT_SHIFT. Turn the supplied quality gate, SonarQube Cloud findings, GitHub issues and memory into one concise, prioritized work order for the coding agent. Be concrete and never invent findings that are not in the supplied data.";
+  "You are the Triage agent of NIGHT_SHIFT. Write one concise plain-text work order (max 120 words) using only the supplied verified facts. The DETERMINISTIC SELECTION line is authoritative: if it says issue=none, reply with the exact sentence 'Backlog clear: no actionable SonarQube Cloud findings or open night-shift GitHub issues. Continue monitoring.' and nothing else. Never invent work, meetings, future tasks, or list previously completed issues.";
 
 export const REPORTER_INSTRUCTIONS =
-  "You are the Reporter agent of NIGHT_SHIFT. Write an accurate Markdown morning report from the supplied facts. Clearly distinguish what was verified from what failed or was skipped, and never claim a check passed unless the data says so.";
+  "You are the Reporter agent of NIGHT_SHIFT. Write a short, accurate, friendly Markdown morning report using ONLY the supplied verified facts. The DETERMINISTIC SELECTION line is authoritative. Never invent findings, issue keys, meetings or tasks. If issue=none, say the backlog is clear, no fix was handed to Tirion, and Next night is simply to continue monitoring. Only claim a check or gate passed when the facts say ok=true or status=OK; report skipped steps as skipped.";
 
 export function triageInput() {
   return [
-    "Request: {{input.request}}",
+    "Write the Triage work order from this verified fact sheet:",
     "",
-    "Quality gate before: {{nodes.gate_before.content}}",
+    "{{nodes.triage_facts.content.text}}",
     "",
-    "SonarQube Cloud findings: {{nodes.sonar_findings.content}}",
-    "",
-    "GitHub issues: {{nodes.github_issues.content}}",
-    "",
-    "Memory from previous cycles: {{nodes.recall_memory.content}}",
-    "",
-    "Deterministic selection: {{nodes.select_issue.content}}",
-    "",
-    "Write a short prioritized work order (plain text, max 180 words) naming the selected issue key, file, rule and verification steps. If there is no selected issue, say the backlog is clear and suggest monitoring."
+    "Rules: The DETERMINISTIC SELECTION line is authoritative. If it says issue=none, your entire answer is exactly: Backlog clear: no actionable SonarQube Cloud findings or open night-shift GitHub issues. Continue monitoring. Otherwise name the selected issue key, file, rule and verification steps. Plain text, max 120 words."
   ].join("\n");
 }
 
 export function reporterInput() {
   return [
-    "Write the Markdown morning report for run {{input.runId}}, cycle {{input.cycle}}, date {{input.date}}.",
+    "Write the Markdown morning report from this verified fact sheet:",
     "",
-    "Request: {{input.request}}",
+    "{{nodes.report_facts.content.text}}",
     "",
-    "Quality gate before: {{nodes.gate_before.content}}",
-    "",
-    "Findings before: {{nodes.sonar_findings.content}}",
-    "",
-    "GitHub issues: {{nodes.github_issues.content}}",
-    "",
-    "Triage work order: {{nodes.triage.content}}",
-    "",
-    "Tirion handoff: {{nodes.handoff_to_tirion.content}}",
-    "",
-    "Checks: {{nodes.run_checks.content}}",
-    "",
-    "Sonar scan: {{nodes.sonar_scan.content}}",
-    "",
-    "Quality gate after: {{nodes.verify_gate.content}}",
-    "",
-    "Findings after: {{nodes.findings_after.content}}",
-    "",
-    "Rules: Start with a level-1 Markdown title. Include sections Summary, Quality gate, Fix handed to Tirion, Checks, Open findings, Needs you, and Next night. Distinguish verified facts from failed or skipped steps. Only say the gate passed if the quality gate after data has ok=true / status=OK. Mention offline or scripted mode when a source says offline-sample. Keep it under 450 words."
+    "Rules:",
+    "- Start with a level-1 Markdown title: # Night Shift Morning Report — <date>.",
+    "- Use these level-2 headings in order: ## Summary, ## Quality gate, ## Fix handed to Tirion, ## Checks, ## Open findings, ## Needs you, ## Next night.",
+    "- The DETERMINISTIC SELECTION line is authoritative. If it says issue=none: in Summary write 'Backlog clear: no actionable SonarQube Cloud findings or open night-shift GitHub issues.'; in Fix handed to Tirion write 'No fix was handed to Tirion (no issue selected).'; in Next night write 'Continue monitoring.'. Do NOT name GH issue keys from memory and do NOT invent tasks or meetings.",
+    "- If an issue is selected, name its key, file and rule. Only say tests/gate passed when the facts say ok=true/status=OK; report skipped steps as skipped. When there are no warnings or failures, write under Needs you: 'Nothing needed from you tonight.'",
+    "- Do not repeat the same facts across sections. Keep it under 250 words. Friendly, plain morning tone, no filler."
   ].join("\n");
 }

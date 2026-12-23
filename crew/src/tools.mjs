@@ -1,6 +1,7 @@
 import { join } from "node:path";
 import { tool } from "@future-agi/omega-core";
 import { runChecks, scanSonar } from "./checks.mjs";
+import { formatReportFacts, formatTriageFacts } from "./facts.mjs";
 import { fetchGithubIssues } from "./github.mjs";
 import { truncate, writeTextAtomic } from "./fsutil.mjs";
 import { recallMemory, rememberRun } from "./memory.mjs";
@@ -163,6 +164,25 @@ export function createTools(config, deps = {}) {
     )
   });
 
+  const triageFacts = tool({
+    name: "triage_facts",
+    description: "Build a compact verified fact sheet for the Triage agent from the live tool results.",
+    inputSchema: anyObjectSchema,
+    execute: guard("triage_facts", (args) => ({
+      ok: true,
+      text: formatTriageFacts({
+        runId: args.runId,
+        cycle: args.cycle,
+        date: args.date,
+        gateBefore: args.gateBefore,
+        findings: args.findings,
+        github: args.github,
+        memory: args.memory,
+        selection: args.selection
+      })
+    }))
+  });
+
   const handoff = tool({
     name: "handoff_to_tirion",
     description: "Hand the selected issue and Triage work order to Tirion headlessly and report the diff.",
@@ -204,6 +224,31 @@ export function createTools(config, deps = {}) {
         scanSkipped: args.scanSkipped === true
       })
     )
+  });
+
+  const reportFacts = tool({
+    name: "report_facts",
+    description: "Build a compact verified fact sheet for the Reporter agent from the live cycle results.",
+    inputSchema: anyObjectSchema,
+    execute: guard("report_facts", (args) => ({
+      ok: true,
+      text: formatReportFacts({
+        runId: args.runId,
+        cycle: args.cycle,
+        date: args.date,
+        request: args.request,
+        selection: args.selection,
+        gateBefore: args.gateBefore,
+        findingsBefore: args.findingsBefore,
+        github: args.github,
+        triage: args.triage,
+        handoff: args.handoff,
+        checks: args.checks,
+        scan: args.scan,
+        gateAfter: args.gateAfter,
+        findingsAfter: args.findingsAfter
+      })
+    }))
   });
 
   const writeReport = tool({
@@ -274,7 +319,7 @@ export function createTools(config, deps = {}) {
     })
   });
 
-  return [recall, gate, findings, github, select, handoff, checks, scan, verify, writeReport, remember];
+  return [recall, gate, findings, github, select, triageFacts, handoff, checks, scan, verify, reportFacts, writeReport, remember];
 }
 
 export { offlineFindings, offlineGate };

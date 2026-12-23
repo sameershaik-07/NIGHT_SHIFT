@@ -16,20 +16,22 @@ Usage:
   npm run resume -- [--dir <cycleDir>] [--quiet]
   npm run overnight -- [--hours 8] [--duration-seconds N] [--cycle-seconds N]
                        [--heartbeat-seconds N] [--max-cycles N] [--run-id ID] [--quiet]
+  npm run overnight -- --resume --run-id ID   (resume after a crash or reboot)
   npm run report -- [--print] [--path <file>]
   npm run status
   npm run list
 
 Environment: copy .env.example to .env. Live mode uses OPENCODE_API_KEY,
-SONAR_TOKEN and Tirion headless; without OPENCODE_API_KEY the crew falls back
-to the deterministic scripted model and offline sample data.
+SONAR_TOKEN and Tirion headless; NIGHT_SHIFT_MODEL=openai-compatible can point
+at a local/remote OpenAI-compatible server; without credentials the crew falls
+back to the deterministic scripted model and offline sample data.
 `;
 
 export function parseArgs(argv = []) {
   const [command = "help", ...rest] = argv;
   const flags = {};
   const positionals = [];
-  const booleanFlags = new Set(["quiet", "json", "print"]);
+  const booleanFlags = new Set(["quiet", "json", "print", "resume"]);
   for (let index = 0; index < rest.length; index += 1) {
     const arg = rest[index];
     if (!arg.startsWith("--")) {
@@ -133,6 +135,14 @@ async function commandOvernight(config, flags) {
     stdout: flags.quiet !== true,
     manageSignals: true
   };
+  if (flags.resume === true) {
+    if (typeof flags["run-id"] !== "string") {
+      process.stderr.write("overnight --resume requires --run-id <ID>.\n");
+      return 1;
+    }
+    options.resume = true;
+    options.runId = flags["run-id"];
+  }
   const hours = numberFlag(flags, "hours");
   if (hours !== undefined) options.hours = hours;
   const durationSeconds = numberFlag(flags, "duration-seconds");

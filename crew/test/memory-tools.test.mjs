@@ -152,11 +152,13 @@ test("createTools wires each deterministic tool and guards exceptions", async ()
       "handoff_to_tirion",
       "recall_memory",
       "remember_run",
+      "report_facts",
       "run_checks",
       "select_issue",
       "sonar_findings",
       "sonar_gate",
       "sonar_scan",
+      "triage_facts",
       "verify_gate",
       "write_report"
     ]);
@@ -173,6 +175,42 @@ test("createTools wires each deterministic tool and guards exceptions", async ()
       {}
     );
     assert.equal(selected.issue.key, "SAMPLE-1");
+    const triageFacts = await byName.triage_facts.execute(
+      {
+        runId: "r1",
+        cycle: 1,
+        date: "2026-12-21T12:00:00.000Z",
+        gateBefore: { ok: true, status: "OK" },
+        findings: { ok: true, total: 0 },
+        github: { ok: true, total: 0, issues: [] },
+        memory: { ok: true, runs: [] },
+        selection: selected
+      },
+      {}
+    );
+    assert.equal(triageFacts.ok, true);
+    assert.match(triageFacts.text, /DETERMINISTIC SELECTION/);
+    const reportFacts = await byName.report_facts.execute(
+      {
+        runId: "r1",
+        cycle: 1,
+        date: "2026-12-21T12:00:00.000Z",
+        request: "fix it",
+        selection: selected,
+        gateBefore: { ok: true, status: "OK" },
+        findingsBefore: { ok: true, total: 0 },
+        github: { ok: true, total: 0, issues: [] },
+        triage: "work order",
+        handoff: { ok: true, skipped: true },
+        checks: { ok: true, skipped: false },
+        scan: { ok: true, skipped: true },
+        gateAfter: { ok: true, status: "OK" },
+        findingsAfter: { ok: true, total: 0 }
+      },
+      {}
+    );
+    assert.equal(reportFacts.ok, true);
+    assert.match(reportFacts.text, /Night Shift REPORT FACTS/);
     const handoff = await byName.handoff_to_tirion.execute(
       { issue: SAMPLE_ISSUE, workOrder: "do it" },
       {}

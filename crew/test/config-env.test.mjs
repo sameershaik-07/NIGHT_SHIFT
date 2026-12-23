@@ -98,6 +98,34 @@ test("loadConfig uses live settings when a key is present and honors overrides",
   assert.equal(config.overnight.hours, 2);
 });
 
+test("loadConfig supports a generic OpenAI-compatible model endpoint", () => {
+  const config = loadConfig(
+    {
+      NIGHT_SHIFT_MODEL: "openai-compatible",
+      NIGHT_SHIFT_MODEL_BASE_URL: "http://127.0.0.1:11434/v1",
+      NIGHT_SHIFT_MODEL_NAME: "qwen2.5:1.5b",
+      NIGHT_SHIFT_MODEL_API_KEY: "ollama",
+      NIGHT_SHIFT_MODEL_TIMEOUT_MS: "300000"
+    },
+    { rootDir: "/tmp/night-shift-config-test" }
+  );
+  assert.equal(config.model.mode, "openai-compatible");
+  assert.equal(config.model.id, "openai-compatible");
+  assert.equal(config.model.name, "qwen2.5:1.5b");
+  assert.equal(config.model.baseUrl, "http://127.0.0.1:11434/v1");
+  assert.equal(config.model.apiKey, "ollama");
+  assert.equal(config.model.timeoutMs, 300000);
+  assert.equal(config.offline, false);
+  assert.equal(config.tirion.enabled, true);
+  const defaults = loadConfig(
+    { NIGHT_SHIFT_MODEL: "openai-compatible" },
+    { rootDir: "/tmp/night-shift-config-test" }
+  );
+  assert.equal(defaults.model.name, "qwen2.5:1.5b");
+  assert.equal(defaults.model.baseUrl, "http://127.0.0.1:11434/v1");
+  assert.equal(defaults.model.apiKey, "ollama");
+});
+
 test("reportPathFor uses the UTC date", () => {
   const config = loadConfig({}, { rootDir: "/tmp/night-shift-config-test", reportsDir: "reports" });
   const path = reportPathFor(config, new Date("2026-12-21T23:59:00Z"));

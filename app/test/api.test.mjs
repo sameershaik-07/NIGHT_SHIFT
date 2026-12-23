@@ -174,7 +174,7 @@ test("ticket listing filters, ranks and respects the limit", async () => {
     severity: "low",
     status: "open",
     area: "lobby",
-    createdAt: "2026-12-21T10:00:00.000Z",
+    createdAt: new Date(Date.now() - 2 * 3600 * 1000).toISOString(),
     owner: null
   });
 

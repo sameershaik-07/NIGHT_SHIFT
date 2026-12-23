@@ -52,6 +52,12 @@ test("createModelProvider selects scripted, live or an injected model", () => {
     { OPENCODE_API_KEY: "test-key", OPENCODE_SESSION: "sess", OPENCODE_MODEL: "model-x" },
     { rootDir: "/tmp/night-shift-model-test" }
   );
+  const compatConfig = loadConfig(
+    { NIGHT_SHIFT_MODEL: "openai-compatible", NIGHT_SHIFT_MODEL_NAME: "qwen2.5:1.5b" },
+    { rootDir: "/tmp/night-shift-model-test" }
+  );
+  assert.equal(createLiveProvider(compatConfig).id, "openai-compatible");
+  assert.equal(createModelProvider(compatConfig).id, "openai-compatible");
   const live = createLiveProvider(liveConfig);
   assert.equal(live.id, "opencode-go");
   assert.equal(createModelProvider(liveConfig).id, "opencode-go");
@@ -64,8 +70,8 @@ test("agent specs and prompt templates describe both agents", () => {
     ["triage", "reporter"]
   );
   assert.deepEqual(specs[0].tools, []);
-  assert.match(triageInput(), /Quality gate before/);
-  assert.match(triageInput(), /nodes\.select_issue\.content/);
-  assert.match(reporterInput(), /nodes\.verify_gate\.content/);
-  assert.match(reporterInput(), /under 450 words/);
+  assert.match(triageInput(), /nodes\.triage_facts\.content\.text/);
+  assert.match(triageInput(), /DETERMINISTIC SELECTION line is authoritative/);
+  assert.match(reporterInput(), /nodes\.report_facts\.content\.text/);
+  assert.match(reporterInput(), /under 250 words/);
 });

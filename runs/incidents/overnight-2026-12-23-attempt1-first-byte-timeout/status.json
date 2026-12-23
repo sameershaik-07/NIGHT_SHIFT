@@ -1,0 +1,51 @@
+{
+  "runId": "overnight-2026-12-23",
+  "pid": 8326,
+  "status": "stopped",
+  "startedAt": "2026-12-23T05:07:08.235Z",
+  "deadlineAt": "2026-12-23T13:07:08.235Z",
+  "plannedDurationSeconds": 28800,
+  "updatedAt": "2026-12-23T05:12:13.245Z",
+  "model": "openai-compatible",
+  "offline": false,
+  "branch": "main",
+  "cycleSeconds": 900,
+  "heartbeatSeconds": 300,
+  "cyclesStarted": 1,
+  "cyclesCompleted": 0,
+  "cyclesFailed": 1,
+  "currentCycle": null,
+  "lastCycle": {
+    "cycle": 1,
+    "ok": false,
+    "status": "failed",
+    "issueKey": null,
+    "handoff": {
+      "ok": false,
+      "skipped": false,
+      "changedCount": 0,
+      "error": null
+    },
+    "checks": {
+      "ok": false,
+      "skipped": false,
+      "error": null
+    },
+    "gateBefore": "OK",
+    "gateAfter": null,
+    "findingsAfter": null,
+    "reportPath": null,
+    "error": "Model stream stalled: Model provider openai-compatible sent no first byte of its streamed answer within 60 s (firstByteTimeoutMs; 2 attempts, each stalled). Send the turn again, or pick another model. To wait longer, raise firstByteTimeoutMs on the provider or set OMEGA_MODEL_FIRST_BYTE_TIMEOUT_MS (milliseconds; 0 turns the limit off)."
+  },
+  "nextCycleAt": null,
+  "lastHeartbeatAt": "2026-12-23T05:12:08.240Z",
+  "beats": 1,
+  "runDir": "/home/sameer/Music/NIGHT_SHIFT/runs/overnight-2026-12-23",
+  "logPath": "/home/sameer/Music/NIGHT_SHIFT/runs/overnight-2026-12-23/run.log",
+  "eventsPath": "/home/sameer/Music/NIGHT_SHIFT/runs/overnight-2026-12-23/events.jsonl",
+  "lastCycleAt": "2026-12-23T05:09:18.070Z",
+  "reportPath": null,
+  "ok": false,
+  "endedAt": "2026-12-23T05:12:13.245Z",
+  "elapsedSeconds": 305.01
+}

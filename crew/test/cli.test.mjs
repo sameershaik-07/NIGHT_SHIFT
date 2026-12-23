@@ -23,6 +23,20 @@ test("parseArgs reads commands, values, equals values and booleans", () => {
   assert.deepEqual(parseArgs([]), { command: "help", flags: {}, positionals: [] });
 });
 
+test("parseArgs treats --resume as a boolean flag", () => {
+  const parsed = parseArgs(["overnight", "--resume", "--run-id", "overnight-2026-12-22"]);
+  assert.deepEqual(parsed.flags, { resume: true, "run-id": "overnight-2026-12-22" });
+});
+
+test("CLI overnight --resume requires a run ID", async () => {
+  const result = await runProcess(process.execPath, [join(ROOT, "crew/src/cli.mjs"), "overnight", "--resume"], {
+    cwd: ROOT,
+    timeoutMs: 90_000
+  });
+  assert.equal(result.code, 1);
+  assert.match(result.stderr, /--resume requires --run-id/);
+});
+
 test("CLI help prints usage without starting a run", async () => {
   const result = await runProcess(process.execPath, [join(ROOT, "crew/src/cli.mjs"), "help"], {
     cwd: ROOT,

@@ -1,0 +1,17 @@
+{"ts":"2026-12-22T07:05:27.331Z","workflowRunId":"workflow_run_a837089e-3eba-45a5-8c06-83e638006a43","phase":"after_superstep","superstep":0,"completed":1,"next":["recall_memory"],"status":null}
+{"ts":"2026-12-22T07:05:27.437Z","workflowRunId":"workflow_run_a837089e-3eba-45a5-8c06-83e638006a43","phase":"after_superstep","superstep":1,"completed":2,"next":["gate_before"],"status":null}
+{"ts":"2026-12-22T07:05:27.449Z","workflowRunId":"workflow_run_a837089e-3eba-45a5-8c06-83e638006a43","phase":"after_superstep","superstep":2,"completed":3,"next":["sonar_findings"],"status":null}
+{"ts":"2026-12-22T07:05:27.456Z","workflowRunId":"workflow_run_a837089e-3eba-45a5-8c06-83e638006a43","phase":"after_superstep","superstep":3,"completed":4,"next":["github_issues"],"status":null}
+{"ts":"2026-12-22T07:05:27.465Z","workflowRunId":"workflow_run_a837089e-3eba-45a5-8c06-83e638006a43","phase":"after_superstep","superstep":4,"completed":5,"next":["select_issue"],"status":null}
+{"ts":"2026-12-22T07:05:27.483Z","workflowRunId":"workflow_run_a837089e-3eba-45a5-8c06-83e638006a43","phase":"after_superstep","superstep":5,"completed":6,"next":["triage"],"status":null}
+{"ts":"2026-12-22T07:05:27.602Z","workflowRunId":"workflow_run_a837089e-3eba-45a5-8c06-83e638006a43","phase":"after_superstep","superstep":6,"completed":7,"next":["handoff_to_tirion"],"status":null}
+{"ts":"2026-12-22T07:05:28.116Z","workflowRunId":"workflow_run_e8fe19e5-f783-4ee5-8c24-d52184a94b30","phase":"after_superstep","superstep":7,"completed":8,"next":["run_checks"],"status":null}
+{"ts":"2026-12-22T07:05:28.126Z","workflowRunId":"workflow_run_e8fe19e5-f783-4ee5-8c24-d52184a94b30","phase":"after_superstep","superstep":8,"completed":9,"next":["sonar_scan"],"status":null}
+{"ts":"2026-12-22T07:05:28.131Z","workflowRunId":"workflow_run_e8fe19e5-f783-4ee5-8c24-d52184a94b30","phase":"after_superstep","superstep":9,"completed":10,"next":["verify_gate"],"status":null}
+{"ts":"2026-12-22T07:05:28.136Z","workflowRunId":"workflow_run_e8fe19e5-f783-4ee5-8c24-d52184a94b30","phase":"after_superstep","superstep":10,"completed":11,"next":["findings_after"],"status":null}
+{"ts":"2026-12-22T07:05:28.144Z","workflowRunId":"workflow_run_e8fe19e5-f783-4ee5-8c24-d52184a94b30","phase":"after_superstep","superstep":11,"completed":12,"next":["reporter"],"status":null}
+{"ts":"2026-12-22T07:05:28.233Z","workflowRunId":"workflow_run_e8fe19e5-f783-4ee5-8c24-d52184a94b30","phase":"after_superstep","superstep":12,"completed":13,"next":["write_report"],"status":null}
+{"ts":"2026-12-22T07:05:28.241Z","workflowRunId":"workflow_run_e8fe19e5-f783-4ee5-8c24-d52184a94b30","phase":"after_superstep","superstep":13,"completed":14,"next":["remember_run"],"status":null}
+{"ts":"2026-12-22T07:05:28.562Z","workflowRunId":"workflow_run_e8fe19e5-f783-4ee5-8c24-d52184a94b30","phase":"after_superstep","superstep":14,"completed":15,"next":["final"],"status":null}
+{"ts":"2026-12-22T07:05:28.573Z","workflowRunId":"workflow_run_e8fe19e5-f783-4ee5-8c24-d52184a94b30","phase":"after_superstep","superstep":15,"completed":16,"next":[],"status":null}
+{"ts":"2026-12-22T07:05:28.576Z","workflowRunId":"workflow_run_e8fe19e5-f783-4ee5-8c24-d52184a94b30","phase":"finished","superstep":15,"completed":16,"next":[],"status":null}
