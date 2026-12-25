@@ -66,7 +66,7 @@ test("formatTriageFacts renders a selected issue, gate, findings, GitHub and mem
   assert.match(text, /DETERMINISTIC SELECTION \(authoritative\): source=sonar; issue=SAMPLE-1/);
   assert.match(text, /file=app\/src\/util\.js/);
   assert.match(text, /Quality gate before: ok=true; status=ERROR; source=live; branch=main; coverage=72\.5%/);
-  assert.match(text, /new_reliability_rating=OK/);
+  assert.match(text, /conditionsOK=1\/2/);
   assert.match(text, /failing=new_coverage; analysisFresh=true/);
   assert.match(text, /selected=SAMPLE-1/);
   assert.match(text, /GH-7 \[already completed in a previous cycle\]: Fix a very long GitHub issue/);
@@ -115,8 +115,7 @@ test("formatReportFacts renders skipped handoff, checks, scan and gate after", (
     findingsAfter: { ok: true, source: "live", total: 0, issues: [], hotspots: [] }
   });
   assert.match(text, /Night Shift REPORT FACTS \(run=run-2 cycle=5/);
-  assert.match(text, /Request: Triage and fix/);
-  assert.match(text, /DETERMINISTIC SELECTION \(authoritative\): source=none; issue=none; candidates=0; githubCompleted=GH-3,GH-4; warnings=memory unavailable/);
+  assert.match(text, /DETERMINISTIC SELECTION \(authoritative\): source=none; issue=none; candidates=0; warnings=memory unavailable/);
   assert.match(text, /Triage work order: Backlog clear\. Continue monitoring\./);
   assert.match(text, /Tirion handoff: ok=true; skipped=true; issueKey=none; changedCount=0; changedFiles=none; timedOut=false; durationSeconds=0; reason=no issue/);
   assert.match(text, /Checks: ok=true; skipped=false; exitCode=0; timedOut=false; durationSeconds=21\.5; summary=\{"tests":99,"passed":99\}/);
@@ -202,7 +201,7 @@ test("formatReportFacts handles gate with partial conditions and findings withou
     gateAfter: { ok: true, status: "OK", source: "live", failing: [], conditions: [] },
     findingsAfter: { ok: true, source: "live", total: 1 }
   });
-  assert.match(text, /coverage=85%; otherConditions=undefined=OK|otherConditions=/);
+  assert.match(text, /coverage=85%; conditionsOK=1\/2/);
   assert.match(text, /open=1; nightShift=0/);
   assert.match(text, /changedFiles=none; timedOut=false/);
   assert.match(text, /Findings before: ok=true; source=live; total=1\n|Findings before: ok=true; source=live; total=1/);

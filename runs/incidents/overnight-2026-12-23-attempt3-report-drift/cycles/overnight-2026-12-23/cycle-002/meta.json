@@ -1,0 +1,12 @@
+{
+  "runId": "overnight-2026-12-23",
+  "cycle": 2,
+  "input": {
+    "runId": "overnight-2026-12-23",
+    "cycle": 2,
+    "request": "Triage the repository's SonarQube Cloud and GitHub findings, hand the highest-value fix to Tirion, verify tests and the quality gate, and write the overnight report.",
+    "branch": "main",
+    "date": "2026-12-23T05:50:49.373Z"
+  },
+  "startedAt": "2026-12-23T05:50:49.373Z"
+}

@@ -1,0 +1,353 @@
+{
+  "ok": true,
+  "runId": "overnight-2026-12-23",
+  "status": "completed",
+  "resumed": true,
+  "stopSignal": null,
+  "startedAt": "2026-12-23T06:33:26.572Z",
+  "endedAt": "2026-12-23T14:44:59.050Z",
+  "plannedDurationSeconds": 28800,
+  "elapsedSeconds": 29492.478,
+  "elapsedHours": 8.1924,
+  "cyclesStarted": 15,
+  "cyclesCompleted": 15,
+  "cyclesFailed": 0,
+  "beats": 53,
+  "runDir": "/home/sameer/Music/NIGHT_SHIFT/runs/overnight-2026-12-23",
+  "logPath": "/home/sameer/Music/NIGHT_SHIFT/runs/overnight-2026-12-23/run.log",
+  "eventsPath": "/home/sameer/Music/NIGHT_SHIFT/runs/overnight-2026-12-23/events.jsonl",
+  "statusPath": "/home/sameer/Music/NIGHT_SHIFT/runs/overnight-2026-12-23/status.json",
+  "reportPath": "/home/sameer/Music/NIGHT_SHIFT/runs/overnight-2026-12-23/report.md",
+  "cycles": [
+    {
+      "cycle": 1,
+      "ok": true,
+      "status": "succeeded",
+      "issueKey": null,
+      "handoff": {
+        "ok": true,
+        "skipped": true,
+        "changedCount": 0,
+        "error": null
+      },
+      "checks": {
+        "ok": true,
+        "skipped": false,
+        "error": null
+      },
+      "gateBefore": "OK",
+      "gateAfter": "OK",
+      "findingsAfter": 0,
+      "reportPath": "/home/sameer/Music/NIGHT_SHIFT/reports/morning-2026-12-23.md",
+      "error": null
+    },
+    {
+      "cycle": 2,
+      "ok": true,
+      "status": "succeeded",
+      "issueKey": null,
+      "handoff": {
+        "ok": true,
+        "skipped": true,
+        "changedCount": 0,
+        "error": null
+      },
+      "checks": {
+        "ok": true,
+        "skipped": false,
+        "error": null
+      },
+      "gateBefore": "OK",
+      "gateAfter": "OK",
+      "findingsAfter": 0,
+      "reportPath": "/home/sameer/Music/NIGHT_SHIFT/reports/morning-2026-12-23.md",
+      "error": null
+    },
+    {
+      "cycle": 3,
+      "ok": true,
+      "status": "succeeded",
+      "issueKey": null,
+      "handoff": {
+        "ok": true,
+        "skipped": true,
+        "changedCount": 0,
+        "error": null
+      },
+      "checks": {
+        "ok": true,
+        "skipped": false,
+        "error": null
+      },
+      "gateBefore": "OK",
+      "gateAfter": "OK",
+      "findingsAfter": 0,
+      "reportPath": "/home/sameer/Music/NIGHT_SHIFT/reports/morning-2026-12-23.md",
+      "error": null
+    },
+    {
+      "cycle": 4,
+      "ok": true,
+      "status": "succeeded",
+      "issueKey": null,
+      "handoff": {
+        "ok": true,
+        "skipped": true,
+        "changedCount": 0,
+        "error": null
+      },
+      "checks": {
+        "ok": true,
+        "skipped": false,
+        "error": null
+      },
+      "gateBefore": "OK",
+      "gateAfter": "OK",
+      "findingsAfter": 0,
+      "reportPath": "/home/sameer/Music/NIGHT_SHIFT/reports/morning-2026-12-23.md",
+      "error": null
+    },
+    {
+      "cycle": 5,
+      "ok": true,
+      "status": "succeeded",
+      "issueKey": null,
+      "handoff": {
+        "ok": true,
+        "skipped": true,
+        "changedCount": 0,
+        "error": null
+      },
+      "checks": {
+        "ok": true,
+        "skipped": false,
+        "error": null
+      },
+      "gateBefore": "OK",
+      "gateAfter": "OK",
+      "findingsAfter": 0,
+      "reportPath": "/home/sameer/Music/NIGHT_SHIFT/reports/morning-2026-12-23.md",
+      "error": null
+    },
+    {
+      "cycle": 6,
+      "ok": true,
+      "status": "succeeded",
+      "issueKey": null,
+      "handoff": {
+        "ok": true,
+        "skipped": true,
+        "changedCount": 0,
+        "error": null
+      },
+      "checks": {
+        "ok": true,
+        "skipped": false,
+        "error": null
+      },
+      "gateBefore": "OK",
+      "gateAfter": "OK",
+      "findingsAfter": 0,
+      "reportPath": "/home/sameer/Music/NIGHT_SHIFT/reports/morning-2026-12-23.md",
+      "error": null
+    },
+    {
+      "cycle": 7,
+      "ok": true,
+      "status": "succeeded",
+      "issueKey": null,
+      "handoff": {
+        "ok": true,
+        "skipped": true,
+        "changedCount": 0,
+        "error": null
+      },
+      "checks": {
+        "ok": true,
+        "skipped": false,
+        "error": null
+      },
+      "gateBefore": "OK",
+      "gateAfter": "OK",
+      "findingsAfter": 0,
+      "reportPath": "/home/sameer/Music/NIGHT_SHIFT/reports/morning-2026-12-23.md",
+      "error": null
+    },
+    {
+      "cycle": 8,
+      "ok": true,
+      "status": "succeeded",
+      "issueKey": null,
+      "handoff": {
+        "ok": true,
+        "skipped": true,
+        "changedCount": 0,
+        "error": null
+      },
+      "checks": {
+        "ok": true,
+        "skipped": false,
+        "error": null
+      },
+      "gateBefore": "OK",
+      "gateAfter": "ERROR",
+      "findingsAfter": 0,
+      "reportPath": "/home/sameer/Music/NIGHT_SHIFT/reports/morning-2026-12-23.md",
+      "error": null
+    },
+    {
+      "cycle": 9,
+      "ok": true,
+      "status": "succeeded",
+      "issueKey": null,
+      "handoff": {
+        "ok": true,
+        "skipped": true,
+        "changedCount": 0,
+        "error": null
+      },
+      "checks": {
+        "ok": true,
+        "skipped": false,
+        "error": null
+      },
+      "gateBefore": "OK",
+      "gateAfter": "OK",
+      "findingsAfter": 0,
+      "reportPath": "/home/sameer/Music/NIGHT_SHIFT/reports/morning-2026-12-23.md",
+      "error": null
+    },
+    {
+      "cycle": 10,
+      "ok": true,
+      "status": "succeeded",
+      "issueKey": null,
+      "handoff": {
+        "ok": true,
+        "skipped": true,
+        "changedCount": 0,
+        "error": null
+      },
+      "checks": {
+        "ok": true,
+        "skipped": false,
+        "error": null
+      },
+      "gateBefore": "ERROR",
+      "gateAfter": "OK",
+      "findingsAfter": 0,
+      "reportPath": "/home/sameer/Music/NIGHT_SHIFT/reports/morning-2026-12-23.md",
+      "error": null
+    },
+    {
+      "cycle": 11,
+      "ok": true,
+      "status": "succeeded",
+      "issueKey": null,
+      "handoff": {
+        "ok": true,
+        "skipped": true,
+        "changedCount": 0,
+        "error": null
+      },
+      "checks": {
+        "ok": true,
+        "skipped": false,
+        "error": null
+      },
+      "gateBefore": "ERROR",
+      "gateAfter": "ERROR",
+      "findingsAfter": 0,
+      "reportPath": "/home/sameer/Music/NIGHT_SHIFT/reports/morning-2026-12-23.md",
+      "error": null
+    },
+    {
+      "cycle": 12,
+      "ok": true,
+      "status": "succeeded",
+      "issueKey": null,
+      "handoff": {
+        "ok": true,
+        "skipped": true,
+        "changedCount": 0,
+        "error": null
+      },
+      "checks": {
+        "ok": true,
+        "skipped": false,
+        "error": null
+      },
+      "gateBefore": "OK",
+      "gateAfter": "ERROR",
+      "findingsAfter": 0,
+      "reportPath": "/home/sameer/Music/NIGHT_SHIFT/reports/morning-2026-12-23.md",
+      "error": null
+    },
+    {
+      "cycle": 13,
+      "ok": true,
+      "status": "succeeded",
+      "issueKey": null,
+      "handoff": {
+        "ok": true,
+        "skipped": true,
+        "changedCount": 0,
+        "error": null
+      },
+      "checks": {
+        "ok": true,
+        "skipped": false,
+        "error": null
+      },
+      "gateBefore": "OK",
+      "gateAfter": "OK",
+      "findingsAfter": 0,
+      "reportPath": "/home/sameer/Music/NIGHT_SHIFT/reports/morning-2026-12-23.md",
+      "error": null
+    },
+    {
+      "cycle": 14,
+      "ok": true,
+      "status": "succeeded",
+      "issueKey": null,
+      "handoff": {
+        "ok": true,
+        "skipped": true,
+        "changedCount": 0,
+        "error": null
+      },
+      "checks": {
+        "ok": true,
+        "skipped": false,
+        "error": null
+      },
+      "gateBefore": "OK",
+      "gateAfter": "OK",
+      "findingsAfter": 0,
+      "reportPath": "/home/sameer/Music/NIGHT_SHIFT/reports/morning-2026-12-23.md",
+      "error": null
+    },
+    {
+      "cycle": 15,
+      "ok": true,
+      "status": "succeeded",
+      "issueKey": null,
+      "handoff": {
+        "ok": true,
+        "skipped": true,
+        "changedCount": 0,
+        "error": null
+      },
+      "checks": {
+        "ok": true,
+        "skipped": false,
+        "error": null
+      },
+      "gateBefore": "OK",
+      "gateAfter": "OK",
+      "findingsAfter": 0,
+      "reportPath": "/home/sameer/Music/NIGHT_SHIFT/reports/morning-2026-12-23.md",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "runId": "overnight-2026-12-22",
+  "pid": 15599,
+  "status": "running",
+  "startedAt": "2026-12-22T07:12:23.708Z",
+  "deadlineAt": "2026-12-22T15:12:23.708Z",
+  "plannedDurationSeconds": 28800,
+  "updatedAt": "2026-12-22T09:07:29.558Z",
+  "model": "opencode-go",
+  "offline": false,
+  "branch": "main",
+  "cycleSeconds": 900,
+  "heartbeatSeconds": 300,
+  "cyclesStarted": 4,
+  "cyclesCompleted": 3,
+  "cyclesFailed": 1,
+  "currentCycle": null,
+  "lastCycle": {
+    "cycle": 4,
+    "ok": false,
+    "status": "failed",
+    "issueKey": null,
+    "handoff": {
+      "ok": false,
+      "skipped": false,
+      "changedCount": 0,
+      "error": null
+    },
+    "checks": {
+      "ok": false,
+      "skipped": false,
+      "error": null
+    },
+    "gateBefore": "OK",
+    "gateAfter": null,
+    "findingsAfter": null,
+    "reportPath": null,
+    "error": "Model provider opencode-go failed: 429 {\"type\":\"error\",\"error\":{\"type\":\"GoUsageLimitError\",\"message\":\"OpenCode Go usage limit reached (monthly, resets in 3d 2h). To keep going now, an owner or admin can turn on Use balance at https://opencode.ai/console/org_01M70JD38KE7WMXVTNAPRDK3XQ/go (it switches back to your Go allowance when the limit resets).\"},\"metadata\":{\"workspace\":\"org_01M70JD38KE7WMXVTNAPRDK3XQ\",\"limitName\":\"monthly\",\"product\":\"go\"}}"
+  },
+  "nextCycleAt": "2026-12-22T09:17:31.468Z",
+  "lastHeartbeatAt": "2026-12-22T09:07:29.558Z",
+  "beats": 13,
+  "runDir": "/home/sameer/Music/NIGHT_SHIFT/runs/overnight-2026-12-22",
+  "logPath": "/home/sameer/Music/NIGHT_SHIFT/runs/overnight-2026-12-22/run.log",
+  "eventsPath": "/home/sameer/Music/NIGHT_SHIFT/runs/overnight-2026-12-22/events.jsonl",
+  "lastCycleAt": "2026-12-22T09:02:31.468Z",
+  "reportPath": "/home/sameer/Music/NIGHT_SHIFT/runs/overnight-2026-12-22/report.md",
+  "resumedAt": "2026-12-22T08:18:00.395Z"
+}

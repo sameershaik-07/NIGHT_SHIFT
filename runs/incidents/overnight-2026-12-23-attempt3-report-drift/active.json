@@ -1,0 +1,21 @@
+{
+  "runId": "overnight-2026-12-23",
+  "cycle": 3,
+  "cycleDir": "/home/sameer/Music/NIGHT_SHIFT/.omega/night-shift/cycles/overnight-2026-12-23/cycle-003",
+  "status": "completed",
+  "input": {
+    "runId": "overnight-2026-12-23",
+    "cycle": 3,
+    "request": "Triage the repository's SonarQube Cloud and GitHub findings, hand the highest-value fix to Tirion, verify tests and the quality gate, and write the overnight report.",
+    "branch": "main",
+    "date": "2026-12-23T06:08:34.559Z"
+  },
+  "pid": 33471,
+  "startedAt": "2026-12-23T06:08:34.559Z",
+  "updatedAt": "2026-12-23T06:11:42.455Z",
+  "ok": true,
+  "error": null,
+  "workflowRunId": "workflow_run_09728a98-19f7-4ca6-9bf6-5c9fbd8fe0cf",
+  "reportPath": "/home/sameer/Music/NIGHT_SHIFT/reports/morning-2026-12-23.md",
+  "resumedAt": "2026-12-22T08:18:00.400Z"
+}
