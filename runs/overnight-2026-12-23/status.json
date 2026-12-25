@@ -1,0 +1,52 @@
+{
+  "runId": "overnight-2026-12-23",
+  "pid": 3778,
+  "status": "completed",
+  "startedAt": "2026-12-23T06:33:26.572Z",
+  "deadlineAt": "2026-12-23T14:33:26.572Z",
+  "plannedDurationSeconds": 28800,
+  "updatedAt": "2026-12-23T14:44:59.052Z",
+  "model": "openai-compatible",
+  "offline": false,
+  "branch": "main",
+  "cycleSeconds": 900,
+  "heartbeatSeconds": 300,
+  "cyclesStarted": 15,
+  "cyclesCompleted": 15,
+  "cyclesFailed": 0,
+  "currentCycle": null,
+  "lastCycle": {
+    "cycle": 15,
+    "ok": true,
+    "status": "succeeded",
+    "issueKey": null,
+    "handoff": {
+      "ok": true,
+      "skipped": true,
+      "changedCount": 0,
+      "error": null
+    },
+    "checks": {
+      "ok": true,
+      "skipped": false,
+      "error": null
+    },
+    "gateBefore": "OK",
+    "gateAfter": "OK",
+    "findingsAfter": 0,
+    "reportPath": "/home/sameer/Music/NIGHT_SHIFT/reports/morning-2026-12-23.md",
+    "error": null
+  },
+  "nextCycleAt": null,
+  "lastHeartbeatAt": "2026-12-23T14:31:05.183Z",
+  "beats": 53,
+  "runDir": "/home/sameer/Music/NIGHT_SHIFT/runs/overnight-2026-12-23",
+  "logPath": "/home/sameer/Music/NIGHT_SHIFT/runs/overnight-2026-12-23/run.log",
+  "eventsPath": "/home/sameer/Music/NIGHT_SHIFT/runs/overnight-2026-12-23/events.jsonl",
+  "lastCycleAt": "2026-12-23T14:44:59.047Z",
+  "reportPath": "/home/sameer/Music/NIGHT_SHIFT/runs/overnight-2026-12-23/report.md",
+  "resumedAt": "2026-12-23T11:55:09.863Z",
+  "ok": true,
+  "endedAt": "2026-12-23T14:44:59.050Z",
+  "elapsedSeconds": 29492.478
+}

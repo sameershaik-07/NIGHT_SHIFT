@@ -73,5 +73,7 @@ test("agent specs and prompt templates describe both agents", () => {
   assert.match(triageInput(), /nodes\.triage_facts\.content\.text/);
   assert.match(triageInput(), /DETERMINISTIC SELECTION line is authoritative/);
   assert.match(reporterInput(), /nodes\.report_facts\.content\.text/);
-  assert.match(reporterInput(), /under 250 words/);
+  assert.match(reporterInput(), /under 180 words/);
+  assert.equal(specs[0].temperature, 0.1);
+  assert.equal(specs[1].temperature, 0.1);
 });

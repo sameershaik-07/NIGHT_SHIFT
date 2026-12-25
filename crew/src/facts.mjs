@@ -21,10 +21,10 @@ function gateLine(label, gate) {
   const conditions = Array.isArray(gate.conditions) ? gate.conditions : [];
   const coverage = conditions.find((condition) => condition?.metricKey === "new_coverage");
   if (coverage) parts.push(`coverage=${coverage.actualValue ?? "?"}%`);
-  const unaffected = conditions
-    .filter((condition) => condition?.metricKey !== "new_coverage")
-    .map((condition) => `${condition.metricKey}=${condition.status ?? "?"}`);
-  if (unaffected.length > 0) parts.push(`otherConditions=${unaffected.join(",")}`);
+  if (conditions.length > 0) {
+    const okCount = conditions.filter((condition) => condition?.status === "OK").length;
+    parts.push(`conditionsOK=${okCount}/${conditions.length}`);
+  }
   parts.push(`failing=${listText(gate.failing)}`);
   if (gate.analysisFresh !== undefined && gate.analysisFresh !== null) parts.push(`analysisFresh=${gate.analysisFresh}`);
   if (gate.analysisTimedOut === true) parts.push("analysisTimedOut=true");
@@ -97,7 +97,7 @@ function memoryLines(memory) {
     .join("\n");
 }
 
-function selectionLine(selection) {
+function selectionLine(selection, { includeCompleted = true } = {}) {
   if (!selection) return "DETERMINISTIC SELECTION (authoritative): unavailable";
   const parts = [`source=${selection.source ?? "none"}`];
   if (selection.issue) {
@@ -111,7 +111,7 @@ function selectionLine(selection) {
   } else {
     parts.push("issue=none");
     parts.push(`candidates=${selection.candidates ?? 0}`);
-    parts.push(`githubCompleted=${listText(selection.githubCompleted, 10)}`);
+    if (includeCompleted) parts.push(`githubCompleted=${listText(selection.githubCompleted, 10)}`);
   }
   if (Array.isArray(selection.warnings) && selection.warnings.length > 0) {
     parts.push(`warnings=${selection.warnings.join(" | ")}`);
@@ -167,7 +167,8 @@ function scanLine(scan) {
 }
 
 function runHeader(runId, cycle, date) {
-  return `run=${runId ?? "?"} cycle=${cycle ?? "?"} date=${date ?? "?"}`;
+  const day = String(date ?? "?").slice(0, 10) || "?";
+  return `run=${runId ?? "?"} cycle=${cycle ?? "?"} date=${day}`;
 }
 
 /** Compact, verified fact sheet handed to the Triage agent. */
@@ -190,8 +191,7 @@ export function formatReportFacts(facts = {}) {
   const selection = facts.selection ?? null;
   const lines = [
     `Night Shift REPORT FACTS (${runHeader(facts.runId, facts.cycle, facts.date)})`,
-    `Request: ${truncate(String(facts.request ?? ""), 300)}`,
-    selectionLine(selection),
+    selectionLine(selection, { includeCompleted: false }),
     gateLine("Quality gate before", facts.gateBefore),
     findingsLine("Findings before", facts.findingsBefore ?? facts.findings),
     githubLine(facts.github, selection?.githubCompleted ?? []),

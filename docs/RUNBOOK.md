@@ -7,9 +7,9 @@ A concise guide for a new maintainer to set up, run, resume and inspect the Nigh
 - **Node.js 22.18+** (`package.json` `engines.node` is `>=22.18.0`)
 - **Tirion CLI** available as `tirion` on `PATH` (override with `NIGHT_SHIFT_TIRION_BIN`)
 - **SonarQube Cloud token** (`SONAR_TOKEN`) for the `sameershaik-07` organization / `NIGHT_SHIFT` project
-- **OpenCode Go API key** (`OPENCODE_API_KEY`) for live model calls
+- **OpenCode Go API key** (`OPENCODE_API_KEY`) for the default live model calls, or a local **OpenAI-compatible** model such as Ollama (`qwen2.5:1.5b`) selected with `NIGHT_SHIFT_MODEL=openai-compatible`
 
-Without `OPENCODE_API_KEY` the crew falls back to the deterministic **scripted** model and offline sample data, and Tirion headless is disabled (enable it with `NIGHT_SHIFT_ENABLE_TIRION=true`).
+Without any live provider configured, the crew falls back to the deterministic **scripted** model and offline sample data, and Tirion headless is disabled (enable it with `NIGHT_SHIFT_ENABLE_TIRION=true`).
 
 ## Setup
 
@@ -27,7 +27,37 @@ Without `OPENCODE_API_KEY` the crew falls back to the deterministic **scripted**
    npm install
    ```
 
-Key variables (see `.env.example` for the full annotated list): `OPENCODE_API_KEY`, `OPENCODE_BASE_URL`, `OPENCODE_MODEL`, `SONAR_TOKEN`, `SONAR_ORGANIZATION`, `SONAR_PROJECT_KEY`, `SONAR_BRANCH` (default `main`), `GITHUB_TOKEN`, `GITHUB_REPOSITORY`, plus optional `NIGHT_SHIFT_*` overrides for runs/state/reports dirs, cycle and heartbeat seconds, and Tirion settings.
+Key variables (see `.env.example` for the full annotated list): `OPENCODE_API_KEY`, `OPENCODE_BASE_URL`, `OPENCODE_MODEL`, `NIGHT_SHIFT_MODEL` (`opencode-go`, `openai-compatible`, or `scripted`), `NIGHT_SHIFT_MODEL_BASE_URL`, `NIGHT_SHIFT_MODEL_NAME`, `NIGHT_SHIFT_MODEL_API_KEY`, `NIGHT_SHIFT_MODEL_TIMEOUT_MS`, `OMEGA_MODEL_FIRST_BYTE_TIMEOUT_MS`, `OMEGA_MODEL_STREAM_IDLE_TIMEOUT_MS`, `SONAR_TOKEN`, `SONAR_ORGANIZATION`, `SONAR_PROJECT_KEY`, `SONAR_BRANCH` (default `main`), `GITHUB_TOKEN`, `GITHUB_REPOSITORY`, plus optional `NIGHT_SHIFT_*` overrides for runs/state/reports dirs, cycle and heartbeat seconds, and Tirion settings.
+
+## Local model fallback (Ollama)
+
+When OpenCode Go is unavailable, any OpenAI-compatible server works. For local Ollama:
+
+```sh
+ollama serve                     # or start the installed ollama binary
+ollama pull qwen2.5:1.5b
+# .env:
+# NIGHT_SHIFT_MODEL=openai-compatible
+# NIGHT_SHIFT_MODEL_BASE_URL=http://127.0.0.1:11434/v1
+# NIGHT_SHIFT_MODEL_NAME=qwen2.5:1.5b
+# NIGHT_SHIFT_MODEL_API_KEY=ollama
+# NIGHT_SHIFT_MODEL_TIMEOUT_MS=480000
+# OMEGA_MODEL_FIRST_BYTE_TIMEOUT_MS=300000
+# OMEGA_MODEL_STREAM_IDLE_TIMEOUT_MS=300000
+```
+
+`qwen2.5:1.5b` is used in the committed local run: it follows the strict Triage/Reporter prompts more reliably than the tiny 0.5b variant on CPU. Because Omega builds compact verified fact sheets before each agent call, prompts stay around 0.5–1 KB instead of the raw history, so each cycle stays well inside the timeouts.
+
+## Unattended survival: cron supervisor
+
+`scripts/night-shift-supervisor.sh` keeps the local model server and overnight runner alive across crashes and reboots. Example crontab (adjust paths/run ID):
+
+```cron
+@reboot sleep 20; /bin/bash /home/sameer/Music/NIGHT_SHIFT/scripts/night-shift-supervisor.sh >> /home/sameer/Music/NIGHT_SHIFT/runs/overnight-2026-12-23/cron.log 2>&1
+* * * * * /bin/bash /home/sameer/Music/NIGHT_SHIFT/scripts/night-shift-supervisor.sh >> /home/sameer/Music/NIGHT_SHIFT/runs/overnight-2026-12-23/cron.log 2>&1
+```
+
+It uses `flock`, starts Ollama if `NIGHT_SHIFT_MODEL=openai-compatible`, starts a fresh run when no `status.json` exists, resumes via `overnight --resume --run-id <ID>` when status is `running` but the process is gone, and exits when the run is `completed` or a `PAUSE` file exists in the run directory. Create `runs/<runId>/PAUSE` to intentionally stop without the supervisor restarting it.
 
 ## Tests
 
@@ -105,6 +135,8 @@ Runs `npm run test:coverage` first, uploads the analysis for `SONAR_BRANCH`, wai
 | Run logs (single cycle) | `runs/<runId>/run.log`, `events.jsonl`, `summary.json` |
 | Overnight run artifacts | `runs/<runId>/run.log`, `events.jsonl`, `status.json`, `overview.json`, `report.md`, `reports/cycle-NNN.md` |
 | Crash-demo evidence | `runs/crash-demo-<timestamp>/` (`timeline.json`, `crash-demo.md`, checkpoints, calls, logs) |
+| Supervisor / crontab example | `scripts/night-shift-supervisor.sh` |
+| Incident evidence | `runs/incidents/`, `runs/overnight-2026-12-22/INCIDENT.md` |
 | Checkpoints | `.omega/night-shift/cycles/<runId>/cycle-NNN/` — `checkpoint.json` (atomic write), `checkpoints.jsonl` (append-only), `meta.json` |
 | Active resume pointer | `.omega/night-shift/active.json` |
 | Morning reports | `reports/morning-<YYYY-MM-DD>.md` |

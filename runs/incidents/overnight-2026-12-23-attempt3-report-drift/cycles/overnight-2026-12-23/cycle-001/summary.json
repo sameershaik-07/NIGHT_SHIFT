@@ -1,0 +1,303 @@
+{
+  "ok": true,
+  "runId": "overnight-2026-12-23",
+  "cycle": 1,
+  "offline": false,
+  "modelMode": "openai-compatible",
+  "workflowRunId": "workflow_run_cd282345-e9c3-499a-aefa-02337715bbda",
+  "workflowId": "night-shift-crew",
+  "traceId": "trace_39ac73ad-562c-449a-8258-f322cf53b890",
+  "status": "succeeded",
+  "startedAt": "2026-12-23T05:32:18.442Z",
+  "endedAt": "2026-12-23T05:35:49.361Z",
+  "supersteps": 18,
+  "cycleDir": "/home/sameer/Music/NIGHT_SHIFT/.omega/night-shift/cycles/overnight-2026-12-23/cycle-001",
+  "checkpointPath": "/home/sameer/Music/NIGHT_SHIFT/.omega/night-shift/cycles/overnight-2026-12-23/cycle-001/checkpoint.json",
+  "gateBefore": {
+    "ok": true,
+    "status": "OK",
+    "source": "live",
+    "branch": "main",
+    "failing": [],
+    "conditions": [
+      {
+        "metricKey": "new_reliability_rating",
+        "actualValue": "1",
+        "status": "OK"
+      },
+      {
+        "metricKey": "new_security_rating",
+        "actualValue": "1",
+        "status": "OK"
+      },
+      {
+        "metricKey": "new_maintainability_rating",
+        "actualValue": "1",
+        "status": "OK"
+      },
+      {
+        "metricKey": "new_coverage",
+        "actualValue": "93.4",
+        "status": "OK"
+      },
+      {
+        "metricKey": "new_duplicated_lines_density",
+        "actualValue": "0.0",
+        "status": "OK"
+      },
+      {
+        "metricKey": "new_security_hotspots_reviewed",
+        "actualValue": "100.0",
+        "status": "OK"
+      }
+    ],
+    "analysisDate": null,
+    "analysisFresh": null,
+    "analysisTimedOut": false,
+    "url": "https://sonarcloud.io/dashboard?id=sameershaik-07_NIGHT_SHIFT&branch=main",
+    "error": null
+  },
+  "findingsBefore": {
+    "ok": true,
+    "source": "live",
+    "total": 0,
+    "error": null
+  },
+  "selection": {
+    "source": "none",
+    "issue": null,
+    "candidates": 0,
+    "warnings": []
+  },
+  "triage": {
+    "status": "succeeded",
+    "chars": 109,
+    "error": null
+  },
+  "handoff": {
+    "ok": true,
+    "skipped": true,
+    "reason": "no_issue",
+    "issueKey": null,
+    "changed": false,
+    "changedCount": 0,
+    "changedFiles": [],
+    "exitCode": null,
+    "timedOut": false,
+    "durationSeconds": 0,
+    "sessionId": null,
+    "offlineResolved": false,
+    "finalText": "",
+    "error": null
+  },
+  "checks": {
+    "ok": true,
+    "skipped": false,
+    "exitCode": 0,
+    "timedOut": false,
+    "durationSeconds": 32.44,
+    "summary": {
+      "tests": 104,
+      "pass": 104,
+      "fail": 0
+    },
+    "reason": null,
+    "error": null
+  },
+  "scan": {
+    "ok": true,
+    "skipped": true,
+    "beforeDate": null,
+    "afterDate": null,
+    "durationSeconds": 0,
+    "reason": "no_changes",
+    "error": null
+  },
+  "gateAfter": {
+    "ok": true,
+    "status": "OK",
+    "source": "live",
+    "branch": "main",
+    "failing": [],
+    "conditions": [
+      {
+        "metricKey": "new_reliability_rating",
+        "actualValue": "1",
+        "status": "OK"
+      },
+      {
+        "metricKey": "new_security_rating",
+        "actualValue": "1",
+        "status": "OK"
+      },
+      {
+        "metricKey": "new_maintainability_rating",
+        "actualValue": "1",
+        "status": "OK"
+      },
+      {
+        "metricKey": "new_coverage",
+        "actualValue": "93.4",
+        "status": "OK"
+      },
+      {
+        "metricKey": "new_duplicated_lines_density",
+        "actualValue": "0.0",
+        "status": "OK"
+      },
+      {
+        "metricKey": "new_security_hotspots_reviewed",
+        "actualValue": "100.0",
+        "status": "OK"
+      }
+    ],
+    "analysisDate": "2026-12-22T08:44:45+0000",
+    "analysisFresh": null,
+    "analysisTimedOut": false,
+    "url": "https://sonarcloud.io/dashboard?id=sameershaik-07_NIGHT_SHIFT&branch=main",
+    "error": null
+  },
+  "findingsAfter": {
+    "ok": true,
+    "source": "live",
+    "total": 0,
+    "error": null
+  },
+  "reporter": {
+    "status": "succeeded",
+    "chars": 867,
+    "error": null
+  },
+  "reportPath": "/home/sameer/Music/NIGHT_SHIFT/reports/morning-2026-12-23.md",
+  "reportBytes": 870,
+  "memoryId": "mem_f74031af-b15a-4d2e-acc8-c60147453e5d",
+  "error": null,
+  "steps": [
+    {
+      "nodeId": "input",
+      "kind": "input",
+      "status": "succeeded",
+      "superstep": 0,
+      "durationMs": 7
+    },
+    {
+      "nodeId": "recall_memory",
+      "kind": "tool",
+      "status": "succeeded",
+      "superstep": 1,
+      "durationMs": 88
+    },
+    {
+      "nodeId": "gate_before",
+      "kind": "tool",
+      "status": "succeeded",
+      "superstep": 2,
+      "durationMs": 1034
+    },
+    {
+      "nodeId": "sonar_findings",
+      "kind": "tool",
+      "status": "succeeded",
+      "superstep": 3,
+      "durationMs": 394
+    },
+    {
+      "nodeId": "github_issues",
+      "kind": "tool",
+      "status": "succeeded",
+      "superstep": 4,
+      "durationMs": 1224
+    },
+    {
+      "nodeId": "select_issue",
+      "kind": "tool",
+      "status": "succeeded",
+      "superstep": 5,
+      "durationMs": 3
+    },
+    {
+      "nodeId": "triage_facts",
+      "kind": "tool",
+      "status": "succeeded",
+      "superstep": 6,
+      "durationMs": 4
+    },
+    {
+      "nodeId": "triage",
+      "kind": "agent",
+      "status": "succeeded",
+      "superstep": 7,
+      "durationMs": 52483
+    },
+    {
+      "nodeId": "handoff_to_tirion",
+      "kind": "tool",
+      "status": "succeeded",
+      "superstep": 8,
+      "durationMs": 3
+    },
+    {
+      "nodeId": "run_checks",
+      "kind": "tool",
+      "status": "succeeded",
+      "superstep": 9,
+      "durationMs": 32446
+    },
+    {
+      "nodeId": "sonar_scan",
+      "kind": "tool",
+      "status": "succeeded",
+      "superstep": 10,
+      "durationMs": 20
+    },
+    {
+      "nodeId": "verify_gate",
+      "kind": "tool",
+      "status": "succeeded",
+      "superstep": 11,
+      "durationMs": 6434
+    },
+    {
+      "nodeId": "findings_after",
+      "kind": "tool",
+      "status": "succeeded",
+      "superstep": 12,
+      "durationMs": 1706
+    },
+    {
+      "nodeId": "report_facts",
+      "kind": "tool",
+      "status": "succeeded",
+      "superstep": 13,
+      "durationMs": 6
+    },
+    {
+      "nodeId": "reporter",
+      "kind": "agent",
+      "status": "succeeded",
+      "superstep": 14,
+      "durationMs": 113589
+    },
+    {
+      "nodeId": "write_report",
+      "kind": "tool",
+      "status": "succeeded",
+      "superstep": 15,
+      "durationMs": 5
+    },
+    {
+      "nodeId": "remember_run",
+      "kind": "tool",
+      "status": "succeeded",
+      "superstep": 16,
+      "durationMs": 401
+    },
+    {
+      "nodeId": "final",
+      "kind": "output",
+      "status": "succeeded",
+      "superstep": 17,
+      "durationMs": 1
+    }
+  ]
+}

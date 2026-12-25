@@ -1,0 +1,377 @@
+{
+  "version": 2,
+  "records": [
+    {
+      "scope": "workspace",
+      "workspaceId": "night-shift",
+      "kind": "episodic",
+      "content": "Night Shift cycle 1 (2026-12-22T07:28:53.847Z). Issue GH-5; handoff ok; checks passed; gate OK -> OK. Report note: # NIGHT_SHIFT Morning Report — 2026-12-22 Run `overnight-2026-12-22`, cycle 1 · generated 2026-12-22T07:12:23.712Z ## Summary Triage found **0 SonarQube Cloud issues/hotspots** and **3 open GitHub issues** (GH-5, GH-4, GH-3), with no prior memory. It selected **GH-5** (add `.github/workflows/ci.yml`, priority P1) and handed it to Tirion, which created the file and changed nothing else. The orches…",
+      "tags": [
+        "night-shift",
+        "cycle",
+        "GH-5"
+      ],
+      "importance": 0.6,
+      "metadata": {
+        "runId": "overnight-2026-12-22",
+        "cycle": 1,
+        "issueKey": "GH-5",
+        "gateBefore": "OK",
+        "gateAfter": "OK",
+        "handoff": "ok",
+        "checks": "passed",
+        "reportPath": "/home/sameer/Music/NIGHT_SHIFT/reports/morning-2026-12-22.md"
+      },
+      "id": "mem_03857ca7-09ee-43fd-a44a-bb99eb19b85f",
+      "createdAt": "2026-12-22T07:28:53.869Z",
+      "updatedAt": "2026-12-22T07:28:53.869Z"
+    },
+    {
+      "scope": "workspace",
+      "workspaceId": "night-shift",
+      "kind": "episodic",
+      "content": "Night Shift cycle 2 (2026-12-22T08:20:01.726Z). Issue GH-4; handoff ok; checks passed; gate OK -> OK. Report note: # NIGHT_SHIFT Morning Report — overnight-2026-12-22 (cycle 2) Generated 2026-12-22T07:43:54Z (report written after verification completed ~08:19Z). Branch: `main`. Note in Tirion's handoff text: it reported tests hanging in its shell; the orchestrator's own checks below ran to completion and are the authoritative results. ## Summary SonarQube Cloud was clean and the gate was already OK before thi…",
+      "tags": [
+        "night-shift",
+        "cycle",
+        "GH-4"
+      ],
+      "importance": 0.6,
+      "metadata": {
+        "runId": "overnight-2026-12-22",
+        "cycle": 2,
+        "issueKey": "GH-4",
+        "gateBefore": "OK",
+        "gateAfter": "OK",
+        "handoff": "ok",
+        "checks": "passed",
+        "reportPath": "/home/sameer/Music/NIGHT_SHIFT/reports/morning-2026-12-22.md"
+      },
+      "id": "mem_047f7a04-cd4b-49f4-a608-caef68e854f8",
+      "createdAt": "2026-12-22T08:20:01.750Z",
+      "updatedAt": "2026-12-22T08:20:01.750Z"
+    },
+    {
+      "scope": "workspace",
+      "workspaceId": "night-shift",
+      "kind": "episodic",
+      "content": "Night Shift cycle 3 (2026-12-22T08:47:27.364Z). Issue GH-3; handoff ok; checks passed; gate OK -> OK. Report note: # Overnight Report — 2026-12-22 (cycle 3, run overnight-2026-12-22) ## Summary Cycle 3 of run `overnight-2026-12-22`, generated 2026-12-22T08:35:02Z. Backlog triage found **0 SonarQube Cloud issues/hotspots** on `main` (live) and **3 open `night-shift` GitHub issues**. Per memory, GH-5 (CI workflow) and GH-4 (ARCHITECTURE.md) were already completed in prior cycles, leaving GH-3 (RUNBOOK.md) as th…",
+      "tags": [
+        "night-shift",
+        "cycle",
+        "GH-3"
+      ],
+      "importance": 0.6,
+      "metadata": {
+        "runId": "overnight-2026-12-22",
+        "cycle": 3,
+        "issueKey": "GH-3",
+        "gateBefore": "OK",
+        "gateAfter": "OK",
+        "handoff": "ok",
+        "checks": "passed",
+        "reportPath": "/home/sameer/Music/NIGHT_SHIFT/reports/morning-2026-12-22.md"
+      },
+      "id": "mem_60d75083-3a47-4f1b-8f90-3af4bd9add2a",
+      "createdAt": "2026-12-22T08:47:27.454Z",
+      "updatedAt": "2026-12-22T08:47:27.454Z"
+    },
+    {
+      "scope": "workspace",
+      "workspaceId": "night-shift",
+      "kind": "episodic",
+      "content": "Night Shift cycle 1 (2026-12-23T05:35:48.958Z). Issue none; handoff ok; checks passed; gate OK -> OK. Report note: # Night Shift Morning Report — 2026-12-23 ### Summary No actionable SonarQube Cloud findings or open night-shift GitHub issues were found for Triage, and no fixes were handed to Tirion. The Quality gate passed with 93.4% coverage, unchanged conditions and zero bugs remaining. ### Quality gate - **Source**: Live - **Branch**: main - **Coverage**: 93.4% - **Other Conditions**: New reliability ratin…",
+      "tags": [
+        "night-shift",
+        "cycle",
+        "none"
+      ],
+      "importance": 0.6,
+      "metadata": {
+        "runId": "overnight-2026-12-23",
+        "cycle": 1,
+        "issueKey": "none",
+        "gateBefore": "OK",
+        "gateAfter": "OK",
+        "handoff": "ok",
+        "checks": "passed",
+        "reportPath": "/home/sameer/Music/NIGHT_SHIFT/reports/morning-2026-12-23.md"
+      },
+      "id": "mem_f74031af-b15a-4d2e-acc8-c60147453e5d",
+      "createdAt": "2026-12-23T05:35:48.965Z",
+      "updatedAt": "2026-12-23T05:35:48.965Z"
+    },
+    {
+      "scope": "workspace",
+      "workspaceId": "night-shift",
+      "kind": "episodic",
+      "content": "Night Shift cycle 2 (2026-12-23T05:53:34.453Z). Issue none; handoff ok; checks passed; gate OK -> OK. Report note: # Night Shift Morning Report — 2026-12-23 ## Summary - GitHub issues completed for the night shift. - Quality gate passed with the highest coverage on the main branch. - No new SonarQube Cloud findings or open night-shift GitHub issues in the backlog. - No fix was handed over to Tirion. ## Checks - All tests and the quality gate passed as expected. No issues were skipped. - No Sonar scan found an…",
+      "tags": [
+        "night-shift",
+        "cycle",
+        "none"
+      ],
+      "importance": 0.6,
+      "metadata": {
+        "runId": "overnight-2026-12-23",
+        "cycle": 2,
+        "issueKey": "none",
+        "gateBefore": "OK",
+        "gateAfter": "OK",
+        "handoff": "ok",
+        "checks": "passed",
+        "reportPath": "/home/sameer/Music/NIGHT_SHIFT/reports/morning-2026-12-23.md"
+      },
+      "id": "mem_0ca0fb9e-098c-45b2-8a9b-aaa56b694b0d",
+      "createdAt": "2026-12-23T05:53:34.456Z",
+      "updatedAt": "2026-12-23T05:53:34.456Z"
+    },
+    {
+      "scope": "workspace",
+      "workspaceId": "night-shift",
+      "kind": "episodic",
+      "content": "Night Shift cycle 3 (2026-12-23T06:11:42.022Z). Issue none; handoff ok; checks passed; gate OK -> OK. Report note: # Night Shift Morning Report — 2026-12-23 ## Summary All checks passed with the quality gate maintained at 93.5%. Night Shift has successfully updated its codebase and performed a SonarQube cloud analysis. ## Quality gate The quality gate met expectations with a coverage score of 93.5%, which aligned with the other conditions of new ratings being in an OK state. No new hotspots or reviewed securi…",
+      "tags": [
+        "night-shift",
+        "cycle",
+        "none"
+      ],
+      "importance": 0.6,
+      "metadata": {
+        "runId": "overnight-2026-12-23",
+        "cycle": 3,
+        "issueKey": "none",
+        "gateBefore": "OK",
+        "gateAfter": "OK",
+        "handoff": "ok",
+        "checks": "passed",
+        "reportPath": "/home/sameer/Music/NIGHT_SHIFT/reports/morning-2026-12-23.md"
+      },
+      "id": "mem_7e7ac20d-0929-4cd8-aef0-fc45ae95b5d1",
+      "createdAt": "2026-12-23T06:11:42.025Z",
+      "updatedAt": "2026-12-23T06:11:42.025Z"
+    }
+  ],
+  "blocks": [],
+  "links": [],
+  "operationsInMutationOrder": true,
+  "operations": [
+    {
+      "id": "memop_9680f661-b8cc-4fe2-b1e9-d603590a6c32",
+      "kind": "record.put",
+      "createdAt": "2026-12-22T07:28:54.568Z",
+      "memoryId": "mem_03857ca7-09ee-43fd-a44a-bb99eb19b85f",
+      "after": {
+        "id": "mem_03857ca7-09ee-43fd-a44a-bb99eb19b85f",
+        "kind": "episodic",
+        "scope": "workspace",
+        "workspaceId": "night-shift",
+        "content": "Night Shift cycle 1 (2026-12-22T07:28:53.847Z). Issue GH-5; handoff ok; checks passed; gate OK -> OK. Report note: # NIGHT_SHIFT Morning Report — 2026-12-22 Run `overnight-2026-12-22`, cycle 1 · generated 2026-12-22T07:12:23.712Z ## Summary Triage found **0 SonarQube Cloud issues/hotspots** and **3 open GitHub issues** (GH-5, GH-4, GH-3), with no prior memory. It selected **GH-5** (add `.github/workflows/ci.yml`, priority P1) and handed it to Tirion, which created the file and changed nothing else. The orches…",
+        "tags": [
+          "night-shift",
+          "cycle",
+          "GH-5"
+        ],
+        "importance": 0.6,
+        "createdAt": "2026-12-22T07:28:53.869Z",
+        "updatedAt": "2026-12-22T07:28:53.869Z",
+        "metadata": {
+          "runId": "overnight-2026-12-22",
+          "cycle": 1,
+          "issueKey": "GH-5",
+          "gateBefore": "OK",
+          "gateAfter": "OK",
+          "handoff": "ok",
+          "checks": "passed",
+          "reportPath": "/home/sameer/Music/NIGHT_SHIFT/reports/morning-2026-12-22.md"
+        }
+      }
+    },
+    {
+      "id": "memop_d8fe261d-4939-49c1-9c10-46a72ae4a00c",
+      "kind": "record.put",
+      "createdAt": "2026-12-22T08:20:02.103Z",
+      "memoryId": "mem_047f7a04-cd4b-49f4-a608-caef68e854f8",
+      "after": {
+        "id": "mem_047f7a04-cd4b-49f4-a608-caef68e854f8",
+        "kind": "episodic",
+        "scope": "workspace",
+        "workspaceId": "night-shift",
+        "content": "Night Shift cycle 2 (2026-12-22T08:20:01.726Z). Issue GH-4; handoff ok; checks passed; gate OK -> OK. Report note: # NIGHT_SHIFT Morning Report — overnight-2026-12-22 (cycle 2) Generated 2026-12-22T07:43:54Z (report written after verification completed ~08:19Z). Branch: `main`. Note in Tirion's handoff text: it reported tests hanging in its shell; the orchestrator's own checks below ran to completion and are the authoritative results. ## Summary SonarQube Cloud was clean and the gate was already OK before thi…",
+        "tags": [
+          "night-shift",
+          "cycle",
+          "GH-4"
+        ],
+        "importance": 0.6,
+        "createdAt": "2026-12-22T08:20:01.750Z",
+        "updatedAt": "2026-12-22T08:20:01.750Z",
+        "metadata": {
+          "runId": "overnight-2026-12-22",
+          "cycle": 2,
+          "issueKey": "GH-4",
+          "gateBefore": "OK",
+          "gateAfter": "OK",
+          "handoff": "ok",
+          "checks": "passed",
+          "reportPath": "/home/sameer/Music/NIGHT_SHIFT/reports/morning-2026-12-22.md"
+        }
+      }
+    },
+    {
+      "id": "memop_7fdba5db-7db5-4afd-95b9-4c02fccd4fa1",
+      "kind": "record.put",
+      "createdAt": "2026-12-22T08:47:29.206Z",
+      "memoryId": "mem_60d75083-3a47-4f1b-8f90-3af4bd9add2a",
+      "after": {
+        "id": "mem_60d75083-3a47-4f1b-8f90-3af4bd9add2a",
+        "kind": "episodic",
+        "scope": "workspace",
+        "workspaceId": "night-shift",
+        "content": "Night Shift cycle 3 (2026-12-22T08:47:27.364Z). Issue GH-3; handoff ok; checks passed; gate OK -> OK. Report note: # Overnight Report — 2026-12-22 (cycle 3, run overnight-2026-12-22) ## Summary Cycle 3 of run `overnight-2026-12-22`, generated 2026-12-22T08:35:02Z. Backlog triage found **0 SonarQube Cloud issues/hotspots** on `main` (live) and **3 open `night-shift` GitHub issues**. Per memory, GH-5 (CI workflow) and GH-4 (ARCHITECTURE.md) were already completed in prior cycles, leaving GH-3 (RUNBOOK.md) as th…",
+        "tags": [
+          "night-shift",
+          "cycle",
+          "GH-3"
+        ],
+        "importance": 0.6,
+        "createdAt": "2026-12-22T08:47:27.454Z",
+        "updatedAt": "2026-12-22T08:47:27.454Z",
+        "metadata": {
+          "runId": "overnight-2026-12-22",
+          "cycle": 3,
+          "issueKey": "GH-3",
+          "gateBefore": "OK",
+          "gateAfter": "OK",
+          "handoff": "ok",
+          "checks": "passed",
+          "reportPath": "/home/sameer/Music/NIGHT_SHIFT/reports/morning-2026-12-22.md"
+        }
+      }
+    },
+    {
+      "id": "memop_2fc81c12-0c47-4bad-851f-f51824cf7c20",
+      "kind": "record.put",
+      "createdAt": "2026-12-23T05:26:54.972Z",
+      "memoryId": "mem_570a3e63-e101-40fd-99da-3be63c138615",
+      "after": {
+        "id": "mem_570a3e63-e101-40fd-99da-3be63c138615",
+        "kind": "episodic",
+        "scope": "workspace",
+        "workspaceId": "night-shift",
+        "content": "Night Shift cycle 1 (2026-12-23T05:26:54.783Z). Issue none; handoff ok; checks passed; gate OK -> OK. Report note: # Night Shift Morning Report for Cycle 1 ## Summary The pipeline and repository have been thoroughly tested, verified, and ready for the next work flow. There are no unverified findings or issues to address. ## Quality Gate The quality gate has passed with no passing issues and maintained the current conditions: `new_reliability_rating=OK`, `new_security_rating=OK`, `new_maintainability_rating=OK…",
+        "tags": [
+          "night-shift",
+          "cycle",
+          "none"
+        ],
+        "importance": 0.6,
+        "createdAt": "2026-12-23T05:26:54.790Z",
+        "updatedAt": "2026-12-23T05:26:54.790Z",
+        "metadata": {
+          "runId": "overnight-2026-12-23",
+          "cycle": 1,
+          "issueKey": "none",
+          "gateBefore": "OK",
+          "gateAfter": "OK",
+          "handoff": "ok",
+          "checks": "passed",
+          "reportPath": "/home/sameer/Music/NIGHT_SHIFT/reports/morning-2026-12-23.md"
+        }
+      }
+    },
+    {
+      "id": "memop_e6b0140e-6dfc-4961-9e4d-c14a03d96daa",
+      "kind": "record.put",
+      "createdAt": "2026-12-23T05:35:49.327Z",
+      "memoryId": "mem_f74031af-b15a-4d2e-acc8-c60147453e5d",
+      "after": {
+        "id": "mem_f74031af-b15a-4d2e-acc8-c60147453e5d",
+        "kind": "episodic",
+        "scope": "workspace",
+        "workspaceId": "night-shift",
+        "content": "Night Shift cycle 1 (2026-12-23T05:35:48.958Z). Issue none; handoff ok; checks passed; gate OK -> OK. Report note: # Night Shift Morning Report — 2026-12-23 ### Summary No actionable SonarQube Cloud findings or open night-shift GitHub issues were found for Triage, and no fixes were handed to Tirion. The Quality gate passed with 93.4% coverage, unchanged conditions and zero bugs remaining. ### Quality gate - **Source**: Live - **Branch**: main - **Coverage**: 93.4% - **Other Conditions**: New reliability ratin…",
+        "tags": [
+          "night-shift",
+          "cycle",
+          "none"
+        ],
+        "importance": 0.6,
+        "createdAt": "2026-12-23T05:35:48.965Z",
+        "updatedAt": "2026-12-23T05:35:48.965Z",
+        "metadata": {
+          "runId": "overnight-2026-12-23",
+          "cycle": 1,
+          "issueKey": "none",
+          "gateBefore": "OK",
+          "gateAfter": "OK",
+          "handoff": "ok",
+          "checks": "passed",
+          "reportPath": "/home/sameer/Music/NIGHT_SHIFT/reports/morning-2026-12-23.md"
+        }
+      }
+    },
+    {
+      "id": "memop_66df97b7-1695-4bab-bb0e-4d5423558e93",
+      "kind": "record.put",
+      "createdAt": "2026-12-23T05:53:34.517Z",
+      "memoryId": "mem_0ca0fb9e-098c-45b2-8a9b-aaa56b694b0d",
+      "after": {
+        "id": "mem_0ca0fb9e-098c-45b2-8a9b-aaa56b694b0d",
+        "kind": "episodic",
+        "scope": "workspace",
+        "workspaceId": "night-shift",
+        "content": "Night Shift cycle 2 (2026-12-23T05:53:34.453Z). Issue none; handoff ok; checks passed; gate OK -> OK. Report note: # Night Shift Morning Report — 2026-12-23 ## Summary - GitHub issues completed for the night shift. - Quality gate passed with the highest coverage on the main branch. - No new SonarQube Cloud findings or open night-shift GitHub issues in the backlog. - No fix was handed over to Tirion. ## Checks - All tests and the quality gate passed as expected. No issues were skipped. - No Sonar scan found an…",
+        "tags": [
+          "night-shift",
+          "cycle",
+          "none"
+        ],
+        "importance": 0.6,
+        "createdAt": "2026-12-23T05:53:34.456Z",
+        "updatedAt": "2026-12-23T05:53:34.456Z",
+        "metadata": {
+          "runId": "overnight-2026-12-23",
+          "cycle": 2,
+          "issueKey": "none",
+          "gateBefore": "OK",
+          "gateAfter": "OK",
+          "handoff": "ok",
+          "checks": "passed",
+          "reportPath": "/home/sameer/Music/NIGHT_SHIFT/reports/morning-2026-12-23.md"
+        }
+      }
+    },
+    {
+      "id": "memop_33a58ab0-99e6-4cad-9cb4-b4bfc5668589",
+      "kind": "record.put",
+      "createdAt": "2026-12-23T06:11:42.412Z",
+      "memoryId": "mem_7e7ac20d-0929-4cd8-aef0-fc45ae95b5d1",
+      "after": {
+        "id": "mem_7e7ac20d-0929-4cd8-aef0-fc45ae95b5d1",
+        "kind": "episodic",
+        "scope": "workspace",
+        "workspaceId": "night-shift",
+        "content": "Night Shift cycle 3 (2026-12-23T06:11:42.022Z). Issue none; handoff ok; checks passed; gate OK -> OK. Report note: # Night Shift Morning Report — 2026-12-23 ## Summary All checks passed with the quality gate maintained at 93.5%. Night Shift has successfully updated its codebase and performed a SonarQube cloud analysis. ## Quality gate The quality gate met expectations with a coverage score of 93.5%, which aligned with the other conditions of new ratings being in an OK state. No new hotspots or reviewed securi…",
+        "tags": [
+          "night-shift",
+          "cycle",
+          "none"
+        ],
+        "importance": 0.6,
+        "createdAt": "2026-12-23T06:11:42.025Z",
+        "updatedAt": "2026-12-23T06:11:42.025Z",
+        "metadata": {
+          "runId": "overnight-2026-12-23",
+          "cycle": 3,
+          "issueKey": "none",
+          "gateBefore": "OK",
+          "gateAfter": "OK",
+          "handoff": "ok",
+          "checks": "passed",
+          "reportPath": "/home/sameer/Music/NIGHT_SHIFT/reports/morning-2026-12-23.md"
+        }
+      }
+    }
+  ]
+}

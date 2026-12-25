@@ -7,6 +7,7 @@ export function createAgentSpecs(model) {
       name: "Night Shift Triage",
       instructions: TRIAGE_INSTRUCTIONS,
       model: model.id,
+      temperature: 0.1,
       tools: []
     },
     {
@@ -14,6 +15,7 @@ export function createAgentSpecs(model) {
       name: "Night Shift Reporter",
       instructions: REPORTER_INSTRUCTIONS,
       model: model.id,
+      temperature: 0.1,
       tools: []
     }
   ];

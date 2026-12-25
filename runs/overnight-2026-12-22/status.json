@@ -1,11 +1,11 @@
 {
   "runId": "overnight-2026-12-22",
   "pid": 15599,
-  "status": "running",
+  "status": "interrupted",
   "startedAt": "2026-12-22T07:12:23.708Z",
   "deadlineAt": "2026-12-22T15:12:23.708Z",
   "plannedDurationSeconds": 28800,
-  "updatedAt": "2026-12-22T09:07:29.558Z",
+  "updatedAt": "2026-12-22T09:14:00Z",
   "model": "opencode-go",
   "offline": false,
   "branch": "main",
@@ -45,5 +45,7 @@
   "eventsPath": "/home/sameer/Music/NIGHT_SHIFT/runs/overnight-2026-12-22/events.jsonl",
   "lastCycleAt": "2026-12-22T09:02:31.468Z",
   "reportPath": "/home/sameer/Music/NIGHT_SHIFT/runs/overnight-2026-12-22/report.md",
-  "resumedAt": "2026-12-22T08:18:00.395Z"
+  "resumedAt": "2026-12-22T08:18:00.395Z",
+  "interruptedAt": "2026-12-22T09:14:00Z",
+  "interruptReason": "OpenCode Go monthly quota exhausted (HTTP 429 GoUsageLimitError) on cycle 4 at 2026-12-22T09:02:31Z; paused around 09:14Z and host hibernated. This is a partial ~2h run, not an 8h run; see INCIDENT.md and status.raw-running.json."
 }
