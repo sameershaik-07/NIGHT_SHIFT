@@ -34,14 +34,14 @@ cd "$REPO" || exit 1
 mkdir -p "$RUN_DIR" "$STATE_DIR" "$HOME/.ollama/logs"
 exec 9>"$STATE_DIR/supervisor.lock"
 flock -n 9 || exit 0
-[ -f "$RUN_DIR/PAUSE" ] && exit 0
+[[ -f "$RUN_DIR/PAUSE" ]] && exit 0
 
 LOG="$RUN_DIR/supervisor.log"
 say() { echo "$(date -u +%FT%TZ) supervisor: $*" >> "$LOG"; }
 
 # 1. Keep the local OpenAI-compatible model server alive when that provider is configured.
-if [ "$MODEL_PROVIDER" = "openai-compatible" ] || [ "$MODEL_PROVIDER" = "local" ]; then
-  if [ -x "$OLLAMA_BIN" ] && ! curl -fsS --max-time 3 "http://$OLLAMA_HOST/api/version" >/dev/null 2>&1; then
+if [[ "$MODEL_PROVIDER" = "openai-compatible" ]] || [[ "$MODEL_PROVIDER" = "local" ]]; then
+  if [[ -x "$OLLAMA_BIN" ]] && ! curl -fsS --max-time 3 "http://$OLLAMA_HOST/api/version" >/dev/null 2>&1; then # NOSONAR shell:S5332 localhost-only Ollama health check
     setsid env OLLAMA_HOST="$OLLAMA_HOST" \
       OLLAMA_CONTEXT_LENGTH="${OLLAMA_CONTEXT_LENGTH:-4096}" \
       OLLAMA_MAX_LOADED_MODELS="${OLLAMA_MAX_LOADED_MODELS:-1}" \
@@ -58,7 +58,7 @@ fi
 
 # 2. If the run already finished, do nothing.
 STATUS="$RUN_DIR/status.json"
-if [ -f "$STATUS" ] && grep -Eq '"status"[[:space:]]*:[[:space:]]*"completed"' "$STATUS"; then
+if [[ -f "$STATUS" ]] && grep -Eq '"status"[[:space:]]*:[[:space:]]*"completed"' "$STATUS"; then
   exit 0
 fi
 
@@ -67,7 +67,7 @@ if pgrep -f "crew/src/cli.mjs overnight.*--run-id ${RUN_ID}" >/dev/null 2>&1; th
   exit 0
 fi
 
-if [ -f "$STATUS" ]; then
+if [[ -f "$STATUS" ]]; then
   if grep -Eq '"status"[[:space:]]*:[[:space:]]*"running"' "$STATUS"; then
     say "launching overnight --resume"
     setsid nohup "$NODE_BIN" crew/src/cli.mjs overnight --resume --run-id "$RUN_ID" >> "$RUN_DIR/console-resume.log" 2>&1 < /dev/null &
